@@ -25,6 +25,18 @@ const ResponsiveTabsContainerContext = createContext<{
 const ResponsiveTabsContainerReducer = (state: ResponsiveTabsContainerState, action: ResponsiveTabsContainerAction): ResponsiveTabsContainerState => {
     switch (action.type) {
 
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 // Perf: Implement lazy loading for components
 const LazyComponent = lazy(() => import("./HeavyComponent"));
 
