@@ -111,6 +111,13 @@ export const debounce = <T extends (...args: any[]) => any>(
     let timeoutId: NodeJS.Timeout;
     return (...args: Parameters<T>) => {{
         clearTimeout(timeoutId);
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
         timeoutId = setTimeout(() => func(...args), delay);
     }};
 }};
