@@ -66,6 +66,24 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
  *   columns={columns}
  *   onRowSelect={handleRowSelect}
  *   onSort={handleSort}
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
  *   onFilter={handleFilter}
  *   pagination={{ page: 1, pageSize: 20, total: 1000 }}
  * />
