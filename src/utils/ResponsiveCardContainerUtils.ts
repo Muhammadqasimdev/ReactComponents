@@ -148,6 +148,13 @@ const handleError = (error: Error) => {
     }};
 }};
 
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
 export const throttle = <T extends (...args: any[]) => any>(
     func: T,
     limit: number
