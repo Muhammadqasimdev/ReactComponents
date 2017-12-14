@@ -74,6 +74,11 @@ const useFormValidation = () => {
 };
   
   return (
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
     <div>
       <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
       {showHeavy && (
