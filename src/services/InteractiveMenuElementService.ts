@@ -58,6 +58,11 @@ const FlexibleCardContextReducer = (state: FlexibleCardContextState, action: Fle
 export const FlexibleCardContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [state, dispatch] = useReducer(FlexibleCardContextReducer, initialState);
 
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
     return (
         <FlexibleCardContextContext.Provider value={ state, dispatch }>
             {children}
