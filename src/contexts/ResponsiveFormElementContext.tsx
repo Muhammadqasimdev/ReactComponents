@@ -196,6 +196,28 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
   
   return (
     <div ref={containerRef} style={{ height: containerHeight, overflow: "auto" }}>
+
+// Perf: Optimize component with React.memo and useMemo
+const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
+  const processedData = useMemo(() => {
+    return data.map(item => ({
+      ...item,
+      processed: expensiveProcessing(item)
+    }));
+  }, [data]);
+  
+  const handleAction = useCallback((id: string) => {
+    onAction(id);
+  }, [onAction]);
+  
+  return (
+    <div>
+      {processedData.map(item => (
+        <Item key={item.id} data={item} onAction={handleAction} />
+      ))}
+    </div>
+  );
+});
       <div style={{ height: items.length * itemHeight }}>
         {visibleItems.map((item, index) => (
           <div key={item.id} style={{ position: "absolute", top: (startIndex + index) * itemHeight }}>
