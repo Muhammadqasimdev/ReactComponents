@@ -1,0 +1,56 @@
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+
+interface InteractiveAccordionContextState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
+
+interface InteractiveAccordionContextAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: InteractiveAccordionContextState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const InteractiveAccordionContextContext = createContext<{
+    state: InteractiveAccordionContextState;
+    dispatch: React.Dispatch<InteractiveAccordionContextAction>;
+} | undefined>(undefined);
+
+const InteractiveAccordionContextReducer = (state: InteractiveAccordionContextState, action: InteractiveAccordionContextAction): InteractiveAccordionContextState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const InteractiveAccordionContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(InteractiveAccordionContextReducer, initialState);
+
+    return (
+        <InteractiveAccordionContextContext.Provider value={ state, dispatch }>
+            {children}
+        </InteractiveAccordionContextContext.Provider>
+    );
+};
+
+export const useInteractiveAccordionContext = () => {
+    const context = useContext(InteractiveAccordionContextContext);
+    if (!context) {
+        throw new Error('useInteractiveAccordionContext must be used within a InteractiveAccordionContextProvider');
+    }
+    return context;
+};
