@@ -9,6 +9,18 @@ interface InteractiveAccordionContextState {
 interface InteractiveAccordionContextAction {
     type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
     payload?: any;
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
 }
 
 const initialState: InteractiveAccordionContextState = {
