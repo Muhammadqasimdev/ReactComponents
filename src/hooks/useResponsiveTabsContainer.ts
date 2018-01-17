@@ -78,6 +78,13 @@ export const throttle = <T extends (...args: any[]) => any>(
 const initialState = {
   data: [],
   loading: false,
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   error: null,
   filters: {},
   pagination: { page: 1, limit: 10 }
