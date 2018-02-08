@@ -24,6 +24,24 @@ export const debounce = <T extends (...args: any[]) => any>(
  * @apiSuccess {String} description The description of the entry
  * @apiSuccess {Date} createdAt Creation timestamp
  * @apiSuccess {Date} updatedAt Last update timestamp
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
  * 
  * @apiError {Object} 400 Bad Request - Invalid input data
  * @apiError {Object} 401 Unauthorized - Authentication required
