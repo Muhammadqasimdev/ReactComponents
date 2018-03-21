@@ -85,6 +85,24 @@ interface AppState {
   ui: UIState;
   actions: {
     setUser: (user: User) => void;
+
+// Refactor: Implement compound component pattern
+const Form = ({ children, onSubmit }: FormProps) => {
+  const [formData, setFormData] = useState({});
+  
+  const contextValue = useMemo(() => ({
+    formData,
+    setField: (name: string, value: any) => {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  }), [formData]);
+  
+  return (
+    <FormContext.Provider value={contextValue}>
+      <form onSubmit={onSubmit}>{children}</form>
+    </FormContext.Provider>
+  );
+};
     updateData: (updates: Partial<Data>) => void;
     setLoading: (loading: boolean) => void;
     setError: (error: string | null) => void;
