@@ -85,6 +85,18 @@ const useWebWorker = (workerScript: string) => {
   
   const postMessage = useCallback((data: any) => {
     workerRef.current?.postMessage(data);
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
   }, []);
   
   return { result, postMessage };
