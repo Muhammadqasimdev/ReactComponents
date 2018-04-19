@@ -103,6 +103,13 @@ const AdvancedListViewReducer = (state: AdvancedListViewState, action: AdvancedL
     }
 };
 
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
+
 export const AdvancedListViewProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
     const [state, dispatch] = useReducer(AdvancedListViewReducer, initialState);
 
