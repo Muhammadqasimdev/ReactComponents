@@ -16,6 +16,11 @@ const initialState: InteractiveMenuContainerState = {
 
 // Style: Implement advanced CSS-in-JS patterns
 const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
   display: flex;
   flex-direction: column;
   gap: ${props => props.theme.spacing.md};
