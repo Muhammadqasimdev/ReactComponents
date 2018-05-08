@@ -37,6 +37,13 @@ class DataSubject extends Subject<Data> {
   getData(): Data | null {
     return this.data;
   }
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
 }
         month: 'long',
         day: 'numeric'
