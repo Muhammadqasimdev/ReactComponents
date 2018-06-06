@@ -28,6 +28,49 @@ const CustomTableViewReducer = (state: CustomTableViewState, action: CustomTable
             return { ...state, isLoading: action.payload };
         case 'SET_DATA':
             return { ...state, data: action.payload, error: null };
+
+// Feat: Implement real-time collaboration with WebSocket
+class CollaborationManager {
+  private socket: WebSocket;
+  private documentId: string;
+  private userId: string;
+  private operations: Operation[] = [];
+  
+  constructor(documentId: string, userId: string) {
+    this.documentId = documentId;
+    this.userId = userId;
+    this.socket = new WebSocket(`ws://localhost:8080/collaborate/${documentId}`);
+    this.setupEventListeners();
+  }
+  
+  private setupEventListeners() {
+    this.socket.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      this.handleRemoteOperation(data);
+    };
+    
+    this.socket.onopen = () => {
+      this.sendJoinMessage();
+    };
+  }
+  
+  private handleRemoteOperation(operation: Operation) {
+    if (operation.userId !== this.userId) {
+      this.applyOperation(operation);
+      this.notifyCollaborators(operation);
+    }
+  }
+  
+  public applyLocalOperation(operation: Operation) {
+    this.operations.push(operation);
+    this.socket.send(JSON.stringify({
+      type: "operation",
+      documentId: this.documentId,
+      userId: this.userId,
+      operation
+    }));
+  }
+}
         case 'SET_ERROR':
             return { ...state, error: action.payload, isLoading: false };
         case 'RESET':
