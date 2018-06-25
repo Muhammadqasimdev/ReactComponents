@@ -1,6 +1,13 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
 interface DynamicButtonContextState {
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     isLoading: boolean;
     data: any;
     error: string | null;
