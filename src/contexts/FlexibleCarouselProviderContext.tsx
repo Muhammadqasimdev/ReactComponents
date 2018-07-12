@@ -7,6 +7,13 @@ export const useSmartAccordionHook = (initialValue: any) => {
 
     const updateValue = useCallback(async (newValue: any) => {
         setIsLoading(true);
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
         setError(null);
         try {
             // Simulate async operation
