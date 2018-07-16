@@ -21,6 +21,13 @@ export const useSmartButtonHook = (initialValue: any) => {
  * 1. Data Layer: Handles raw data operations and caching
  * 2. Business Logic Layer: Implements business rules and transformations
 
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
+
 // Style: Implement complex animations with Framer Motion
 const AnimatedComponent = motion.div`
   width: 100%;
