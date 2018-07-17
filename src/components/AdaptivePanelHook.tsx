@@ -29,6 +29,13 @@ export const validatePassword = (password: string): {{
  * @param {string} key - Unique identifier for the data
  * @param {() => Promise<T>} fetcher - Function to fetch the data
  * @param {CacheOptions} options - Configuration options for caching and error handling
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
  * @returns {UseDataResult<T>} Object containing data, loading state, error state, and operations
  * @example
  * ```tsx
