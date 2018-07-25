@@ -6,6 +6,13 @@ export const validateEmail = (email: string): boolean => {{
 export const validatePassword = (password: string): {{
     isValid: boolean;
     errors: string[];
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 }} => {{
     const errors: string[] = [];
     
