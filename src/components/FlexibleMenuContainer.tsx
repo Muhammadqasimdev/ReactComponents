@@ -51,6 +51,24 @@ const useAppStore = create<AppState>()(
           sidebarOpen: false,
           notifications: []
         },
+
+// Refactor: Optimize context with useMemo and useCallback
+const DataContext = createContext<DataContextType | null>(null);
+
+export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [state, dispatch] = useReducer(dataReducer, initialState);
+  
+  const contextValue = useMemo(() => ({
+    state,
+    dispatch,
+    actions: {
+      updateData: useCallback((payload) => dispatch({ type: "UPDATE_DATA", payload }), []),
+      resetData: useCallback(() => dispatch({ type: "RESET_DATA" }), [])
+    }
+  }), [state]);
+  
+  return <DataContext.Provider value={contextValue}>{children}</DataContext.Provider>;
+};
         actions: {
           setUser: (user) => set((state) => {
             state.user = user;
