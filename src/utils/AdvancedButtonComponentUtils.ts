@@ -15,6 +15,22 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
   flex-direction: column;
   gap: ${props => props.theme.spacing.md};
   padding: ${props => props.theme.spacing.lg};
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
   background: ${props => props.variant === "primary" ? props.theme.colors.primary : props.theme.colors.secondary};
   border-radius: ${props => props.theme.borderRadius.md};
   box-shadow: ${props => props.theme.shadows.medium};
