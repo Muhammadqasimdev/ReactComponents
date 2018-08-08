@@ -22,6 +22,13 @@ export const useResponsiveFormHook = (initialValue: any) => {
     useEffect(() => {
         // Cleanup effect
         return () => {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
             setValue(initialValue);
         };
     }, [initialValue]);
