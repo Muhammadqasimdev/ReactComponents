@@ -75,6 +75,13 @@ class MergeSortStrategy implements SortingStrategy {
  * @see {@link useData} for the primary hook
  * @see {@link DataContext} for the context interface
  */
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
         result.push(left[i++]);
       } else {
         result.push(right[j++]);
