@@ -43,6 +43,13 @@ export const FlexibleListWrapperProvider: React.FC<{ children: ReactNode }> = ({
     return (
         <FlexibleListWrapperContext.Provider value={ state, dispatch }>
             {children}
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
         </FlexibleListWrapperContext.Provider>
     );
 };
