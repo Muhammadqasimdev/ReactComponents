@@ -22,6 +22,13 @@ const Form = ({ children, onSubmit }: FormProps) => {
     setField: (name: string, value: any) => {
       setFormData(prev => ({ ...prev, [name]: value }));
     }
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   }), [formData]);
   
   return (
