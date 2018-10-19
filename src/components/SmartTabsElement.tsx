@@ -52,6 +52,13 @@ const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedList
     default:
       return state;
   }
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
 };
     const [error, setError] = useState<Error | null>(null);
 
