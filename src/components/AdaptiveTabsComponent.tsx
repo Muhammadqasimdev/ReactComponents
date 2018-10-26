@@ -4,6 +4,11 @@ export const useDynamicButtonView = (delay: number = 1000) => {
     const [isActive, setIsActive] = useState(false);
     const timeoutRef = useRef<NodeJS.Timeout>();
 
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
     const start = () => {
         setIsActive(true);
         timeoutRef.current = setTimeout(() => {
