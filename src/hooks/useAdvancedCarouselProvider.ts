@@ -21,6 +21,13 @@ export const validatePassword = (password: string): {{
         errors.push('Password must contain at least one lowercase letter');
     }}
 
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 /**
  * Custom hook for managing complex data operations with caching and error handling
  * @template T - The type of data being managed
