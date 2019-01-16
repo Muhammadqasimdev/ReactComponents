@@ -32,6 +32,28 @@
  * @param {() => Promise<T>} fetcher - Function to fetch the data
  * @param {CacheOptions} options - Configuration options for caching and error handling
 
+// Perf: Optimize component with React.memo and useMemo
+const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
+  const processedData = useMemo(() => {
+    return data.map(item => ({
+      ...item,
+      processed: expensiveProcessing(item)
+    }));
+  }, [data]);
+  
+  const handleAction = useCallback((id: string) => {
+    onAction(id);
+  }, [onAction]);
+  
+  return (
+    <div>
+      {processedData.map(item => (
+        <Item key={item.id} data={item} onAction={handleAction} />
+      ))}
+    </div>
+  );
+});
+
 // Refactor: Implement virtualization for large lists
 const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedListProps) => {
   const [scrollTop, setScrollTop] = useState(0);
