@@ -78,6 +78,13 @@ const useWebWorker = (workerScript: string) => {
   }, [workerScript]);
   
   const postMessage = useCallback((data: any) => {
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     workerRef.current?.postMessage(data);
   }, []);
   
