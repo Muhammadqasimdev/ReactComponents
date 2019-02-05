@@ -39,6 +39,13 @@ const handleError = (error: Error) => {
             return { ...state, error: action.payload, isLoading: false };
         case 'RESET':
             return initialState;
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
         default:
             return state;
     }
