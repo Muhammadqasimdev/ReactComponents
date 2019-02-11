@@ -1,0 +1,56 @@
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+
+interface InteractiveListProviderState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
+
+interface InteractiveListProviderAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: InteractiveListProviderState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const InteractiveListProviderContext = createContext<{
+    state: InteractiveListProviderState;
+    dispatch: React.Dispatch<InteractiveListProviderAction>;
+} | undefined>(undefined);
+
+const InteractiveListProviderReducer = (state: InteractiveListProviderState, action: InteractiveListProviderAction): InteractiveListProviderState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const InteractiveListProviderProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(InteractiveListProviderReducer, initialState);
+
+    return (
+        <InteractiveListProviderContext.Provider value={ state, dispatch }>
+            {children}
+        </InteractiveListProviderContext.Provider>
+    );
+};
+
+export const useInteractiveListProvider = () => {
+    const context = useContext(InteractiveListProviderContext);
+    if (!context) {
+        throw new Error('useInteractiveListProvider must be used within a InteractiveListProviderProvider');
+    }
+    return context;
+};
