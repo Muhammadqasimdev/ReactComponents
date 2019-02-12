@@ -99,6 +99,13 @@ export const ResponsiveListContextProvider: React.FC<{ children: ReactNode }> = 
  * 3. Presentation Layer: Manages UI state and user interactions
  * 
  * @see {@link DataProvider} for the main provider component
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
  * @see {@link useData} for the primary hook
  * @see {@link DataContext} for the context interface
  */
