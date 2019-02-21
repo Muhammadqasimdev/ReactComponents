@@ -35,6 +35,11 @@ class CollaborationManager {
   
   private handleRemoteOperation(operation: Operation) {
     if (operation.userId !== this.userId) {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
       this.applyOperation(operation);
       this.notifyCollaborators(operation);
     }
