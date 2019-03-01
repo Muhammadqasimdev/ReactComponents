@@ -1,113 +1,56 @@
-print('Hello World')
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
-// Style: Implement advanced CSS-in-JS patterns
-const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
-  display: flex;
-  flex-direction: column;
-  gap: ${props => props.theme.spacing.md};
+interface AdaptiveButtonContextState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
 
-// Perf: Use Web Worker for heavy computations
-const useWebWorker = (workerScript: string) => {
-  const workerRef = useRef<Worker | null>(null);
-  const [result, setResult] = useState(null);
-  
-  useEffect(() => {
-    workerRef.current = new Worker(workerScript);
-    workerRef.current.onmessage = (event) => {
-      setResult(event.data);
-    };
-    
-    return () => {
-      workerRef.current?.terminate();
-    };
-  }, [workerScript]);
-  
-  const postMessage = useCallback((data: any) => {
-    workerRef.current?.postMessage(data);
-  }, []);
-  
-  return { result, postMessage };
+interface AdaptiveButtonContextAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: AdaptiveButtonContextState = {
+    isLoading: false,
+    data: null,
+    error: null
 };
-  padding: ${props => props.theme.spacing.lg};
-  background: ${props => props.variant === "primary" ? props.theme.colors.primary : props.theme.colors.secondary};
-  border-radius: ${props => props.theme.borderRadius.md};
-  box-shadow: ${props => props.theme.shadows.medium};
-  transition: all 0.3s ease;
 
-// Feat: Implement advanced form validation with Yup
-import * as yup from "yup";
+const AdaptiveButtonContextContext = createContext<{
+    state: AdaptiveButtonContextState;
+    dispatch: React.Dispatch<AdaptiveButtonContextAction>;
+} | undefined>(undefined);
 
-const validationSchema = yup.object().shape({
-  email: yup.string().email("Invalid email").required("Email is required"),
-  password: yup.string()
-    .min(8, "Password must be at least 8 characters")
-    .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/, "Password must contain uppercase, lowercase, and number")
-    .required("Password is required"),
-  confirmPassword: yup.string()
-    .oneOf([yup.ref("password")], "Passwords must match")
-    .required("Please confirm your password"),
-  age: yup.number()
-    .min(18, "Must be at least 18 years old")
-    .max(100, "Age cannot exceed 100")
-    .required("Age is required"),
-  terms: yup.boolean()
-    .oneOf([true], "You must accept the terms and conditions")
-});
-
-const useFormValidation = () => {
-  const [errors, setErrors] = useState({});
-  
-  const validate = async (values) => {
-    try {
-      await validationSchema.validate(values, { abortEarly: false });
-      setErrors({});
-      return true;
-    } catch (validationError) {
-      const newErrors = {};
-      validationError.inner.forEach(error => {
-        newErrors[error.path] = error.message;
-      });
-      setErrors(newErrors);
-      return false;
+const AdaptiveButtonContextReducer = (state: AdaptiveButtonContextState, action: AdaptiveButtonContextAction): AdaptiveButtonContextState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
     }
-  };
-  
-  return { errors, validate };
-};
-  
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: ${props => props.theme.shadows.large};
-  }
-  
-  @media (max-width: ${props => props.theme.breakpoints.md}) {
-
-// Refactor: Implement reducer pattern for complex state
-const initialState = {
-  data: [],
-  loading: false,
-  error: null,
-  filters: {},
-  pagination: { page: 1, limit: 10 }
 };
 
-const dataReducer = (state: State, action: Action): State => {
-  switch (action.type) {
-    case "SET_LOADING":
-      return { ...state, loading: action.payload };
-    case "SET_DATA":
-      return { ...state, data: action.payload, loading: false };
-    case "SET_ERROR":
-      return { ...state, error: action.payload, loading: false };
-    case "UPDATE_FILTERS":
-      return { ...state, filters: { ...state.filters, ...action.payload } };
-    case "UPDATE_PAGINATION":
-      return { ...state, pagination: { ...state.pagination, ...action.payload } };
-    default:
-      return state;
-  }
+export const AdaptiveButtonContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(AdaptiveButtonContextReducer, initialState);
+
+    return (
+        <AdaptiveButtonContextContext.Provider value={ state, dispatch }>
+            {children}
+        </AdaptiveButtonContextContext.Provider>
+    );
 };
-    flex-direction: row;
-    padding: ${props => props.theme.spacing.sm};
-  }
-`;
+
+export const useAdaptiveButtonContext = () => {
+    const context = useContext(AdaptiveButtonContextContext);
+    if (!context) {
+        throw new Error('useAdaptiveButtonContext must be used within a AdaptiveButtonContextProvider');
+    }
+    return context;
+};
