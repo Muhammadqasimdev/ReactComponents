@@ -27,6 +27,24 @@ const AdvancedListWrapperReducer = (state: AdvancedListWrapperState, action: Adv
         case 'SET_LOADING':
             return { ...state, isLoading: action.payload };
         case 'SET_DATA':
+
+// Refactor: Implement compound component pattern
+const Form = ({ children, onSubmit }: FormProps) => {
+  const [formData, setFormData] = useState({});
+  
+  const contextValue = useMemo(() => ({
+    formData,
+    setField: (name: string, value: any) => {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  }), [formData]);
+  
+  return (
+    <FormContext.Provider value={contextValue}>
+      <form onSubmit={onSubmit}>{children}</form>
+    </FormContext.Provider>
+  );
+};
             return { ...state, data: action.payload, error: null };
         case 'SET_ERROR':
             return { ...state, error: action.payload, isLoading: false };
