@@ -14,6 +14,11 @@ export const useAdaptiveAccordionContainer = (delay: number = 1000) => {
 
 /**
  * @fileoverview Data Management Architecture
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
  * 
  * This module implements a comprehensive data management system with the following features:
  * - Automatic caching with configurable TTL
