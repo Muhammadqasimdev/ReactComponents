@@ -27,6 +27,13 @@ export const useCustomCardElement = (initialValue: any) => {
  * - Virtual scrolling for large datasets (10k+ rows)
  * - Memoized rendering for optimal performance
  * - Debounced search and filter operations
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
  * - Lazy loading for expandable rows
  * 
  * @accessibility
