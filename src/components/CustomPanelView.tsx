@@ -8,6 +8,11 @@ export const useCustomTableContainer = (delay: number = 1000) => {
         setIsActive(true);
         timeoutRef.current = setTimeout(() => {
 
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
+
 // Fix: Optimize re-renders with proper dependencies
 const memoizedValue = useMemo(() => {
 
