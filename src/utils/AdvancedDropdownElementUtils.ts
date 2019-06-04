@@ -9,6 +9,11 @@ export const useInteractiveListHook = (delay: number = 1000) => {
         timeoutRef.current = setTimeout(() => {
             setIsActive(false);
         }, delay);
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     };
 
     const stop = () => {
