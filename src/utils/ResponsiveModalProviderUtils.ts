@@ -37,6 +37,13 @@ const validationSchema = yup.object().shape({
   confirmPassword: yup.string()
     .oneOf([yup.ref("password")], "Passwords must match")
     .required("Please confirm your password"),
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   age: yup.number()
     .min(18, "Must be at least 18 years old")
 
