@@ -53,4 +53,9 @@ export const useDynamicMenuContainer = () => {
         throw new Error('useDynamicMenuContainer must be used within a DynamicMenuContainerProvider');
     }
     return context;
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
 };
