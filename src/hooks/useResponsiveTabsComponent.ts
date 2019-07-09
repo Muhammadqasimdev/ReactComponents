@@ -11,6 +11,13 @@ interface DynamicTabsContextAction {
     payload?: any;
 }
 
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
+
 const initialState: DynamicTabsContextState = {
     isLoading: false,
     data: null,
