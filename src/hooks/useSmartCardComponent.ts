@@ -64,6 +64,13 @@ const AnimatedComponent = motion.div`
 
 const AnimatedContainer = () => {
   const [isVisible, setIsVisible] = useState(false);
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
   
   return (
     <AnimatePresence>
