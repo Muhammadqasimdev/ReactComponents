@@ -281,6 +281,11 @@ const useDataManager = (initialData: Data[]) => {
 const eventBus = new EventBus();
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
   gap: ${props => props.theme.spacing.lg};
   padding: ${props => props.theme.spacing.xl};
   
