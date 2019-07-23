@@ -12,6 +12,11 @@ interface AdvancedCardProviderAction {
 }
 
 const initialState: AdvancedCardProviderState = {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     isLoading: false,
     data: null,
     error: null
