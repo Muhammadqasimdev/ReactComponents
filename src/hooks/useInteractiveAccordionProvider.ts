@@ -16,6 +16,11 @@ abstract class Subject<T> {
     if (index > -1) {
       this.observers.splice(index, 1);
     }
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
   }
   
   notify(data: T): void {
