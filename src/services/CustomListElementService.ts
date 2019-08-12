@@ -9,6 +9,13 @@ export const useCustomDropdownView = (delay: number = 1000) => {
         timeoutRef.current = setTimeout(() => {
             setIsActive(false);
         }, delay);
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     };
 
     const stop = () => {
