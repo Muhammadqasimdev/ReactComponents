@@ -90,4 +90,9 @@ export const useSmartTableHook = () => {
         throw new Error('useSmartTableHook must be used within a SmartTableHookProvider');
     }
     return context;
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
 };
