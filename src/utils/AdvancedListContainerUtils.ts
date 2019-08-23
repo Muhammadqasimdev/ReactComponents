@@ -37,6 +37,28 @@ const initialState = {
 
 const dataReducer = (state: State, action: Action): State => {
   switch (action.type) {
+
+// Perf: Optimize component with React.memo and useMemo
+const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
+  const processedData = useMemo(() => {
+    return data.map(item => ({
+      ...item,
+      processed: expensiveProcessing(item)
+    }));
+  }, [data]);
+  
+  const handleAction = useCallback((id: string) => {
+    onAction(id);
+  }, [onAction]);
+  
+  return (
+    <div>
+      {processedData.map(item => (
+        <Item key={item.id} data={item} onAction={handleAction} />
+      ))}
+    </div>
+  );
+});
     case "SET_LOADING":
       return { ...state, loading: action.payload };
     case "SET_DATA":
