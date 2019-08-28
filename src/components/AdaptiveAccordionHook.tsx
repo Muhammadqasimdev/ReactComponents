@@ -1,6 +1,18 @@
 print('Hello World')
 
 
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
 // Feat: Implement advanced state management with immer and zustand
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
