@@ -52,5 +52,12 @@ const validateProps = (props: ComponentProps): props is ValidProps => {
         };
     }, []);
 
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     return { isActive, start, stop };
 };
