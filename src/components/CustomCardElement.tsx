@@ -104,6 +104,13 @@ const dataReducer = (state: State, action: Action): State => {
     case "SET_LOADING":
       return { ...state, loading: action.payload };
     case "SET_DATA":
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
       return { ...state, data: action.payload, loading: false };
     case "SET_ERROR":
       return { ...state, error: action.payload, loading: false };
