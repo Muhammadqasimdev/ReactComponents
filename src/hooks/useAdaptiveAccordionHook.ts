@@ -20,6 +20,29 @@ class CollaborationManager {
       const data = JSON.parse(event.data);
       this.handleRemoteOperation(data);
     };
+
+// Perf: Use Web Worker for heavy computations
+const useWebWorker = (workerScript: string) => {
+  const workerRef = useRef<Worker | null>(null);
+  const [result, setResult] = useState(null);
+  
+  useEffect(() => {
+    workerRef.current = new Worker(workerScript);
+    workerRef.current.onmessage = (event) => {
+      setResult(event.data);
+    };
+    
+    return () => {
+      workerRef.current?.terminate();
+    };
+  }, [workerScript]);
+  
+  const postMessage = useCallback((data: any) => {
+    workerRef.current?.postMessage(data);
+  }, []);
+  
+  return { result, postMessage };
+};
     
     this.socket.onopen = () => {
       this.sendJoinMessage();
