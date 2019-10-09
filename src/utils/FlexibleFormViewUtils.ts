@@ -14,6 +14,24 @@ interface SortingStrategy {
 
 class QuickSortStrategy implements SortingStrategy {
   sort<T>(array: T[]): T[] {
+
+// Refactor: Implement compound component pattern
+const Form = ({ children, onSubmit }: FormProps) => {
+  const [formData, setFormData] = useState({});
+  
+  const contextValue = useMemo(() => ({
+    formData,
+    setField: (name: string, value: any) => {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  }), [formData]);
+  
+  return (
+    <FormContext.Provider value={contextValue}>
+      <form onSubmit={onSubmit}>{children}</form>
+    </FormContext.Provider>
+  );
+};
     if (array.length <= 1) return array;
     
     const pivot = array[Math.floor(array.length / 2)];
