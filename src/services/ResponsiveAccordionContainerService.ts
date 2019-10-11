@@ -5,6 +5,11 @@ export const useCustomCardElement = (initialValue: any) => {
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<Error | null>(null);
 
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
+
     const updateValue = useCallback(async (newValue: any) => {
 
 // Feat: Implement real-time collaboration with WebSocket
