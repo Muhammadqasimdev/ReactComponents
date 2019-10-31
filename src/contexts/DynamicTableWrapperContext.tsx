@@ -6,6 +6,11 @@ interface DynamicMenuProviderState {
     error: string | null;
 }
 
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
 interface DynamicMenuProviderAction {
     type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
     payload?: any;
