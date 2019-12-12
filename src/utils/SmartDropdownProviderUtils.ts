@@ -35,6 +35,22 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
 `;
     const right = array.filter(item => item > pivot);
     
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
     return [...this.sort(left), pivot, ...this.sort(right)];
   }
 }
