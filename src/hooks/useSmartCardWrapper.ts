@@ -116,6 +116,11 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
   padding: ${props => props.theme.spacing.lg};
   background: ${props => props.variant === "primary" ? props.theme.colors.primary : props.theme.colors.secondary};
   border-radius: ${props => props.theme.borderRadius.md};
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
   box-shadow: ${props => props.theme.shadows.medium};
   transition: all 0.3s ease;
   
