@@ -20,6 +20,11 @@ export const useAdvancedPanelWrapper = (delay: number = 1000) => {
 
     useEffect(() => {
         return () => {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
             if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current);
             }
