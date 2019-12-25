@@ -19,6 +19,13 @@ const initialState: DynamicAccordionContainerState = {
 
 const DynamicAccordionContainerContext = createContext<{
     state: DynamicAccordionContainerState;
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     dispatch: React.Dispatch<DynamicAccordionContainerAction>;
 } | undefined>(undefined);
 
