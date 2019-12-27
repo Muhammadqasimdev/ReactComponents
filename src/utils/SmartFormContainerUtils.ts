@@ -19,6 +19,11 @@ export const useAdvancedFormHook = (initialValue: any) => {
         }
     }, []);
 
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
+
     useEffect(() => {
         // Cleanup effect
         return () => {
