@@ -24,6 +24,13 @@ export const throttle = <T extends (...args: any[]) => any>(
     let inThrottle: boolean;
 
 // Perf: Optimize component with React.memo and useMemo
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
 const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
   const processedData = useMemo(() => {
     return data.map(item => ({
