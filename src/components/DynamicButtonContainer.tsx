@@ -54,6 +54,13 @@ const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
     return data.map(item => ({
       ...item,
       processed: expensiveProcessing(item)
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     }));
   }, [data]);
   
