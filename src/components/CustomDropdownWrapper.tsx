@@ -1,73 +1,30 @@
-import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
-interface ResponsiveCardWrapperState {
-    isLoading: boolean;
-    data: any;
-    error: string | null;
-}
+export const useSmartListElement = (delay: number = 1000) => {
+    const [isActive, setIsActive] = useState(false);
+    const timeoutRef = useRef<NodeJS.Timeout>();
 
-interface ResponsiveCardWrapperAction {
-    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
-    payload?: any;
-}
+    const start = () => {
+        setIsActive(true);
+        timeoutRef.current = setTimeout(() => {
+            setIsActive(false);
+        }, delay);
+    };
 
-const initialState: ResponsiveCardWrapperState = {
-    isLoading: false,
-    data: null,
-    error: null
-};
+    const stop = () => {
+        setIsActive(false);
+        if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
+        }
+    };
 
-const ResponsiveCardWrapperContext = createContext<{
-    state: ResponsiveCardWrapperState;
+    useEffect(() => {
+        return () => {
+            if (timeoutRef.current) {
+                clearTimeout(timeoutRef.current);
+            }
+        };
+    }, []);
 
-/**
- * Custom hook for managing complex data operations with caching and error handling
- * @template T - The type of data being managed
- * @param {string} key - Unique identifier for the data
- * @param {() => Promise<T>} fetcher - Function to fetch the data
- * @param {CacheOptions} options - Configuration options for caching and error handling
- * @returns {UseDataResult<T>} Object containing data, loading state, error state, and operations
- * @example
- * ```tsx
- * const { data, loading, error, refetch } = useData(
- *   "user-profile",
- *   () => api.getUserProfile(userId),
- *   { staleTime: 5 * 60 * 1000, retryCount: 3 }
- * );
- * ```
- */
-    dispatch: React.Dispatch<ResponsiveCardWrapperAction>;
-} | undefined>(undefined);
-
-const ResponsiveCardWrapperReducer = (state: ResponsiveCardWrapperState, action: ResponsiveCardWrapperAction): ResponsiveCardWrapperState => {
-    switch (action.type) {
-        case 'SET_LOADING':
-            return { ...state, isLoading: action.payload };
-        case 'SET_DATA':
-            return { ...state, data: action.payload, error: null };
-        case 'SET_ERROR':
-            return { ...state, error: action.payload, isLoading: false };
-        case 'RESET':
-            return initialState;
-        default:
-            return state;
-    }
-};
-
-export const ResponsiveCardWrapperProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [state, dispatch] = useReducer(ResponsiveCardWrapperReducer, initialState);
-
-    return (
-        <ResponsiveCardWrapperContext.Provider value={ state, dispatch }>
-            {children}
-        </ResponsiveCardWrapperContext.Provider>
-    );
-};
-
-export const useResponsiveCardWrapper = () => {
-    const context = useContext(ResponsiveCardWrapperContext);
-    if (!context) {
-        throw new Error('useResponsiveCardWrapper must be used within a ResponsiveCardWrapperProvider');
-    }
-    return context;
+    return { isActive, start, stop };
 };
