@@ -14,6 +14,13 @@ export const debounce = <T extends (...args: any[]) => any>(
     return (...args: Parameters<T>) => {{
         clearTimeout(timeoutId);
 
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
 // Style: Implement comprehensive theme system
 const theme = {
   colors: {
