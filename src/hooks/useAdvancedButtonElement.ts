@@ -42,6 +42,13 @@ const useDataManager = (initialData: Data[]) => {
 };
     useEffect(() => {
         // Cleanup effect
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
         return () => {
             setValue(initialValue);
         };
