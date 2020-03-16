@@ -28,6 +28,11 @@ const FlexibleModalElementReducer = (state: FlexibleModalElementState, action: F
             return { ...state, isLoading: action.payload };
         case 'SET_DATA':
             return { ...state, data: action.payload, error: null };
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
         case 'SET_ERROR':
             return { ...state, error: action.payload, isLoading: false };
         case 'RESET':
