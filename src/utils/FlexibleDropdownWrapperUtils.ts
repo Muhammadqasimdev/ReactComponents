@@ -105,6 +105,24 @@ class DataSubject extends Subject<Data> {
  * @see {@link DataProvider} for the main provider component
  * @see {@link useData} for the primary hook
  * @see {@link DataContext} for the context interface
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
  */
   
   getData(): Data | null {
