@@ -26,6 +26,13 @@ const useDebouncedSearch = (delay: number = 300) => {
 }
 
 abstract class Subject<T> {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   private observers: Observer<T>[] = [];
   
   attach(observer: Observer<T>): void {
