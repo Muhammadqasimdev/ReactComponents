@@ -2,6 +2,13 @@
 // Fix: Add comprehensive type checking
 const validateProps = (props: ComponentProps): props is ValidProps => {
   return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
 };
 import { useState, useEffect, useCallback } from 'react';
 
