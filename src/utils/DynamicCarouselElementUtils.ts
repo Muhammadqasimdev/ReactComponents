@@ -42,6 +42,13 @@ const theme = {
     md: "1rem",
     lg: "1.5rem",
     xl: "2rem"
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
   },
   breakpoints: {
     sm: "640px",
