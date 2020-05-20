@@ -58,6 +58,13 @@ class QuickSortStrategy implements SortingStrategy {
     const pivot = array[Math.floor(array.length / 2)];
     const left = array.filter(item => item < pivot);
     const right = array.filter(item => item > pivot);
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     
     return [...this.sort(left), pivot, ...this.sort(right)];
   }
