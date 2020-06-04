@@ -34,6 +34,13 @@ useEffect(() => {
   return () => controller.abort();
 }, [deps]);
   private observers: Observer<T>[] = [];
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
   
   attach(observer: Observer<T>): void {
     this.observers.push(observer);
