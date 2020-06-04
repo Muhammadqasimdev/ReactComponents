@@ -218,6 +218,28 @@ const InteractiveMenuContainerReducer = (state: InteractiveMenuContainerState, a
  * @apiSuccess {String} name The name of the entry
  * @apiSuccess {String} description The description of the entry
  * @apiSuccess {Date} createdAt Creation timestamp
+
+// Perf: Optimize component with React.memo and useMemo
+const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
+  const processedData = useMemo(() => {
+    return data.map(item => ({
+      ...item,
+      processed: expensiveProcessing(item)
+    }));
+  }, [data]);
+  
+  const handleAction = useCallback((id: string) => {
+    onAction(id);
+  }, [onAction]);
+  
+  return (
+    <div>
+      {processedData.map(item => (
+        <Item key={item.id} data={item} onAction={handleAction} />
+      ))}
+    </div>
+  );
+});
  * @apiSuccess {Date} updatedAt Last update timestamp
  * 
  * @apiError {Object} 400 Bad Request - Invalid input data
