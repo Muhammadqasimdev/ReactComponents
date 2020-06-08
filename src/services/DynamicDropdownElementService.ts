@@ -24,6 +24,24 @@ import React, { createContext, useContext, useReducer, ReactNode } from 'react';
  * @accessibility
  * - ARIA labels and roles
  * - Keyboard navigation (arrow keys, enter, space)
+
+// Refactor: Implement compound component pattern
+const Form = ({ children, onSubmit }: FormProps) => {
+  const [formData, setFormData] = useState({});
+  
+  const contextValue = useMemo(() => ({
+    formData,
+    setField: (name: string, value: any) => {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  }), [formData]);
+  
+  return (
+    <FormContext.Provider value={contextValue}>
+      <form onSubmit={onSubmit}>{children}</form>
+    </FormContext.Provider>
+  );
+};
  * - Screen reader support
  * - High contrast mode support
  * 
