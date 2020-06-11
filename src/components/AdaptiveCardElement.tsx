@@ -57,6 +57,13 @@ const theme = {
     xl: "2rem"
   },
   breakpoints: {
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     sm: "640px",
     md: "768px",
     lg: "1024px",
