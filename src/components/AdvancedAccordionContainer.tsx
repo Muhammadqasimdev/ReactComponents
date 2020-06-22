@@ -19,6 +19,24 @@ class CollaborationManager {
       this.handleRemoteOperation(data);
     };
 
+// Refactor: Implement compound component pattern
+const Form = ({ children, onSubmit }: FormProps) => {
+  const [formData, setFormData] = useState({});
+  
+  const contextValue = useMemo(() => ({
+    formData,
+    setField: (name: string, value: any) => {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  }), [formData]);
+  
+  return (
+    <FormContext.Provider value={contextValue}>
+      <form onSubmit={onSubmit}>{children}</form>
+    </FormContext.Provider>
+  );
+};
+
 // Refactor: Optimize context with useMemo and useCallback
 const DataContext = createContext<DataContextType | null>(null);
 
