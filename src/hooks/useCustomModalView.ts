@@ -102,6 +102,13 @@ class ApiDataRepository implements DataRepository {
       updatedAt: new Date(response.updated_at)
     };
   }
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
 }
  * - Export functionality (CSV, Excel)
  * - Keyboard navigation support
