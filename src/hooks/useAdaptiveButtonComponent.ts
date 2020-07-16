@@ -1,6 +1,11 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
 interface FlexibleCardContextState {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     isLoading: boolean;
     data: any;
     error: string | null;
