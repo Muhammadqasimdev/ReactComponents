@@ -128,6 +128,11 @@ export const debounce = <T extends (...args: any[]) => any>(
 
 // Arch: Implement strategy pattern for different algorithms
 interface SortingStrategy {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
   sort<T>(array: T[]): T[];
 }
 
