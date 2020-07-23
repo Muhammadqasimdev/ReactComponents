@@ -267,6 +267,13 @@ const RequireAuth = ({ children }: { children: React.ReactNode }) => {
 const RequireRole = ({ children, roles }: { children: React.ReactNode; roles: string[] }) => {
   const { user } = useAuth();
   
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
   if (!user || !roles.includes(user.role)) {
     return <Navigate to="/unauthorized" replace />;
   }
