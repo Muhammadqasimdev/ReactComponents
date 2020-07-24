@@ -24,6 +24,22 @@ export const throttle = <T extends (...args: any[]) => any>(
     let inThrottle: boolean;
 
 /**
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
  * Custom hook for managing complex data operations with caching and error handling
  * @template T - The type of data being managed
  * @param {string} key - Unique identifier for the data
