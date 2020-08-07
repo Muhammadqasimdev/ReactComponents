@@ -51,6 +51,11 @@ const dataReducer = (state: State, action: Action): State => {
       return { ...state, error: action.payload, loading: false };
     case "UPDATE_FILTERS":
       return { ...state, filters: { ...state.filters, ...action.payload } };
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
     case "UPDATE_PAGINATION":
       return { ...state, pagination: { ...state.pagination, ...action.payload } };
     default:
