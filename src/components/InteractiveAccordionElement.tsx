@@ -81,6 +81,24 @@ const dataReducer = (state: State, action: Action): State => {
   switch (action.type) {
     case "SET_LOADING":
       return { ...state, loading: action.payload };
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
     case "SET_DATA":
       return { ...state, data: action.payload, loading: false };
     case "SET_ERROR":
