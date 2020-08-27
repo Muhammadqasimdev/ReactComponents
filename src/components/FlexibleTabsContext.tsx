@@ -178,6 +178,13 @@ class CollaborationManager {
     this.socket = new WebSocket(`ws://localhost:8080/collaborate/${documentId}`);
     this.setupEventListeners();
   }
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
   
   private setupEventListeners() {
     this.socket.onmessage = (event) => {
