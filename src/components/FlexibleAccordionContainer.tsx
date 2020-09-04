@@ -57,6 +57,13 @@ const ResponsiveGrid = styled.div`
   
   @media (max-width: ${props => props.theme.breakpoints.lg}) {
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     gap: ${props => props.theme.spacing.md};
     padding: ${props => props.theme.spacing.lg};
   }
