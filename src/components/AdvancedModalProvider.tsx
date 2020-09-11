@@ -15,6 +15,24 @@ export const validatePassword = (password: string): {{
     
     if (!/[A-Z]/.test(password)) {{
         errors.push('Password must contain at least one uppercase letter');
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
     }}
     
     if (!/[a-z]/.test(password)) {{
