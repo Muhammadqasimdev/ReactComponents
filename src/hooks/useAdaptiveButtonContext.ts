@@ -6,6 +6,13 @@ export const formatDate = (date: Date): string => {{
     }}).format(date);
 }};
 
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
 export const debounce = <T extends (...args: any[]) => any>(
     func: T,
     delay: number
