@@ -21,6 +21,13 @@ export const useResponsiveMenuHook = (initialValue: any) => {
 
     useEffect(() => {
 
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
 // Feat: Implement real-time collaboration with WebSocket
 class CollaborationManager {
   private socket: WebSocket;
