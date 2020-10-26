@@ -1,0 +1,56 @@
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+
+interface InteractiveButtonContextState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
+
+interface InteractiveButtonContextAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: InteractiveButtonContextState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const InteractiveButtonContextContext = createContext<{
+    state: InteractiveButtonContextState;
+    dispatch: React.Dispatch<InteractiveButtonContextAction>;
+} | undefined>(undefined);
+
+const InteractiveButtonContextReducer = (state: InteractiveButtonContextState, action: InteractiveButtonContextAction): InteractiveButtonContextState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const InteractiveButtonContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(InteractiveButtonContextReducer, initialState);
+
+    return (
+        <InteractiveButtonContextContext.Provider value={ state, dispatch }>
+            {children}
+        </InteractiveButtonContextContext.Provider>
+    );
+};
+
+export const useInteractiveButtonContext = () => {
+    const context = useContext(InteractiveButtonContextContext);
+    if (!context) {
+        throw new Error('useInteractiveButtonContext must be used within a InteractiveButtonContextProvider');
+    }
+    return context;
+};
