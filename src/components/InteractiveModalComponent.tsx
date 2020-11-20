@@ -19,6 +19,18 @@ export const validatePassword = (password: string): {{
  * - Server-side pagination with configurable page sizes
  * - Row selection with bulk operations
 
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 /**
  * @fileoverview Data Management Architecture
  * 
