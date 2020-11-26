@@ -92,6 +92,13 @@ const AdaptiveModalContextContext = createContext<{
     dispatch: React.Dispatch<AdaptiveModalContextAction>;
 } | undefined>(undefined);
 
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
 const AdaptiveModalContextReducer = (state: AdaptiveModalContextState, action: AdaptiveModalContextAction): AdaptiveModalContextState => {
     switch (action.type) {
         case 'SET_LOADING':
