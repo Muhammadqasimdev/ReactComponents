@@ -43,6 +43,43 @@ const theme = {
   shadows: {
     small: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
     medium: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+
+// Arch: Implement observer pattern with TypeScript
+interface Observer<T> {
+  update(data: T): void;
+}
+
+abstract class Subject<T> {
+  private observers: Observer<T>[] = [];
+  
+  attach(observer: Observer<T>): void {
+    this.observers.push(observer);
+  }
+  
+  detach(observer: Observer<T>): void {
+    const index = this.observers.indexOf(observer);
+    if (index > -1) {
+      this.observers.splice(index, 1);
+    }
+  }
+  
+  notify(data: T): void {
+    this.observers.forEach(observer => observer.update(data));
+  }
+}
+
+class DataSubject extends Subject<Data> {
+  private data: Data | null = null;
+  
+  setData(data: Data): void {
+    this.data = data;
+    this.notify(data);
+  }
+  
+  getData(): Data | null {
+    return this.data;
+  }
+}
     large: "0 10px 15px -3px rgba(0, 0, 0, 0.1)"
   }
 };
