@@ -20,6 +20,29 @@ class QuickSortStrategy implements SortingStrategy {
 
 class MergeSortStrategy implements SortingStrategy {
   sort<T>(array: T[]): T[] {
+
+// Perf: Use Web Worker for heavy computations
+const useWebWorker = (workerScript: string) => {
+  const workerRef = useRef<Worker | null>(null);
+  const [result, setResult] = useState(null);
+  
+  useEffect(() => {
+    workerRef.current = new Worker(workerScript);
+    workerRef.current.onmessage = (event) => {
+      setResult(event.data);
+    };
+    
+    return () => {
+      workerRef.current?.terminate();
+    };
+  }, [workerScript]);
+  
+  const postMessage = useCallback((data: any) => {
+    workerRef.current?.postMessage(data);
+  }, []);
+  
+  return { result, postMessage };
+};
     if (array.length <= 1) return array;
     
     const mid = Math.floor(array.length / 2);
