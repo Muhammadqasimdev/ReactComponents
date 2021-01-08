@@ -55,6 +55,24 @@ const RequireAuth = ({ children }: { children: React.ReactNode }) => {
 
 const RequireRole = ({ children, roles }: { children: React.ReactNode; roles: string[] }) => {
   const { user } = useAuth();
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
   
   if (!user || !roles.includes(user.role)) {
     return <Navigate to="/unauthorized" replace />;
