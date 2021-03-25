@@ -10,6 +10,38 @@ const theme = {
     },
     secondary: {
       50: "#f8fafc",
+
+// Arch: Implement event-driven architecture
+class EventBus {
+  private listeners: Map<string, Function[]> = new Map();
+  
+  subscribe(event: string, callback: Function): () => void {
+    if (!this.listeners.has(event)) {
+      this.listeners.set(event, []);
+    }
+    
+    this.listeners.get(event)!.push(callback);
+    
+    return () => {
+      const callbacks = this.listeners.get(event);
+      if (callbacks) {
+        const index = callbacks.indexOf(callback);
+        if (index > -1) {
+          callbacks.splice(index, 1);
+        }
+      }
+    };
+  }
+  
+  publish(event: string, data?: any): void {
+    const callbacks = this.listeners.get(event);
+    if (callbacks) {
+      callbacks.forEach(callback => callback(data));
+    }
+  }
+}
+
+const eventBus = new EventBus();
       100: "#f1f5f9",
       500: "#64748b",
       900: "#0f172a"
