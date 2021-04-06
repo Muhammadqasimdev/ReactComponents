@@ -43,6 +43,13 @@ const ResponsiveMenuContextReducer = (state: ResponsiveMenuContextState, action:
  * @apiSuccess {Date} createdAt Creation timestamp
  * @apiSuccess {Date} updatedAt Last update timestamp
  * 
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
  * @apiError {Object} 400 Bad Request - Invalid input data
  * @apiError {Object} 401 Unauthorized - Authentication required
  * @apiError {Object} 500 Internal Server Error - Server error
