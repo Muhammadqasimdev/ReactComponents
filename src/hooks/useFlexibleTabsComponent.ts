@@ -112,6 +112,22 @@ const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) =>
  * 3. Presentation Layer: Manages UI state and user interactions
  * 
  * @see {@link DataProvider} for the main provider component
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
  * @see {@link useData} for the primary hook
  * @see {@link DataContext} for the context interface
  */
