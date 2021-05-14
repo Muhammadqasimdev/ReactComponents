@@ -52,6 +52,28 @@ class ApiDataRepository implements DataRepository {
 const useWebWorker = (workerScript: string) => {
   const workerRef = useRef<Worker | null>(null);
   const [result, setResult] = useState(null);
+
+// Perf: Optimize component with React.memo and useMemo
+const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
+  const processedData = useMemo(() => {
+    return data.map(item => ({
+      ...item,
+      processed: expensiveProcessing(item)
+    }));
+  }, [data]);
+  
+  const handleAction = useCallback((id: string) => {
+    onAction(id);
+  }, [onAction]);
+  
+  return (
+    <div>
+      {processedData.map(item => (
+        <Item key={item.id} data={item} onAction={handleAction} />
+      ))}
+    </div>
+  );
+});
   
   useEffect(() => {
     workerRef.current = new Worker(workerScript);
