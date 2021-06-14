@@ -60,6 +60,24 @@ const validationSchema = yup.object().shape({
  * - Optimistic updates for better UX
  * - Background synchronization
  * - Conflict resolution strategies
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
  * - Offline support with queue management
  * 
  * Architecture Overview:
