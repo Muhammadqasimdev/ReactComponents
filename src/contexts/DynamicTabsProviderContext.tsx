@@ -14,6 +14,11 @@ import { useState, useEffect, useCallback } from 'react';
 
 export const useInteractiveCardView = (initialValue: any) => {
     const [value, setValue] = useState(initialValue);
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<Error | null>(null);
 
