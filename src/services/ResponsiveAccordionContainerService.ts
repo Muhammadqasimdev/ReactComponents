@@ -262,6 +262,11 @@ class EventBus {
   
   publish(event: string, data?: any): void {
     const callbacks = this.listeners.get(event);
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     if (callbacks) {
       callbacks.forEach(callback => callback(data));
     }
