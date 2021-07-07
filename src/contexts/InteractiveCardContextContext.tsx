@@ -70,6 +70,13 @@ const validationSchema = yup.object().shape({
     .matches(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/, "Password must contain uppercase, lowercase, and number")
     .required("Password is required"),
   confirmPassword: yup.string()
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     .oneOf([yup.ref("password")], "Passwords must match")
     .required("Please confirm your password"),
   age: yup.number()
