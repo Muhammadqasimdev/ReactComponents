@@ -138,6 +138,11 @@ class MergeSortStrategy implements SortingStrategy {
       if (callbacks) {
         const index = callbacks.indexOf(callback);
         if (index > -1) {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
           callbacks.splice(index, 1);
         }
       }
