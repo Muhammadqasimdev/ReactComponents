@@ -62,6 +62,11 @@ const handleSubmit = async () => {
   if (isLoading) return;
   setIsLoading(true);
   try {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     await submitData();
   } finally {
     setIsLoading(false);
