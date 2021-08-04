@@ -97,6 +97,13 @@ export const throttle = <T extends (...args: any[]) => any>(
             func(...args);
             inThrottle = true;
             setTimeout(() => inThrottle = false, limit);
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
         }}
     }};
 }};
