@@ -18,6 +18,13 @@ export const useFlexibleModalContext = (delay: number = 1000) => {
         }
     };
 
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
+
     useEffect(() => {
         return () => {
             if (timeoutRef.current) {
