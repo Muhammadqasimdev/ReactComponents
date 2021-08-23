@@ -1,77 +1,56 @@
-import { useState, useEffect, useRef } from 'react';
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
-// Refactor: Extract custom hook for complex logic
+interface AdvancedAccordionContextState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
 
-/**
- * @api {post} /api/data Create new data entry
- * @apiName CreateData
- * @apiGroup Data
- * @apiVersion 1.0.0
- * 
- * @apiParam {String} name Required. The name of the data entry
- * @apiParam {String} [description] Optional. Description of the data entry
- * @apiParam {Object} [metadata] Optional. Additional metadata
- * 
- * @apiSuccess {String} id Unique identifier for the created entry
- * @apiSuccess {String} name The name of the entry
- * @apiSuccess {String} description The description of the entry
- * @apiSuccess {Date} createdAt Creation timestamp
- * @apiSuccess {Date} updatedAt Last update timestamp
- * 
- * @apiError {Object} 400 Bad Request - Invalid input data
- * @apiError {Object} 401 Unauthorized - Authentication required
- * @apiError {Object} 500 Internal Server Error - Server error
- * 
- * @apiExample {curl} Example usage:
- * curl -X POST http://api.example.com/data \
- *   -H "Content-Type: application/json" \
- *   -d '{"name": "Example", "description": "Test data"}'
- */
-const useDataManager = (initialData: Data[]) => {
-  const [data, setData] = useState(initialData);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  
-  const updateData = useCallback(async (updates: Partial<Data>[]) => {
-    setLoading(true);
-    try {
-      const result = await api.updateData(updates);
-      setData(result);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-  
-  return { data, loading, error, updateData };
+interface AdvancedAccordionContextAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: AdvancedAccordionContextState = {
+    isLoading: false,
+    data: null,
+    error: null
 };
 
-export const useSmartMenuElement = (delay: number = 1000) => {
-    const [isActive, setIsActive] = useState(false);
-    const timeoutRef = useRef<NodeJS.Timeout>();
+const AdvancedAccordionContextContext = createContext<{
+    state: AdvancedAccordionContextState;
+    dispatch: React.Dispatch<AdvancedAccordionContextAction>;
+} | undefined>(undefined);
 
-    const start = () => {
-        setIsActive(true);
-        timeoutRef.current = setTimeout(() => {
-            setIsActive(false);
-        }, delay);
-    };
+const AdvancedAccordionContextReducer = (state: AdvancedAccordionContextState, action: AdvancedAccordionContextAction): AdvancedAccordionContextState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
 
-    const stop = () => {
-        setIsActive(false);
-        if (timeoutRef.current) {
-            clearTimeout(timeoutRef.current);
-        }
-    };
+export const AdvancedAccordionContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(AdvancedAccordionContextReducer, initialState);
 
-    useEffect(() => {
-        return () => {
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-            }
-        };
-    }, []);
+    return (
+        <AdvancedAccordionContextContext.Provider value={ state, dispatch }>
+            {children}
+        </AdvancedAccordionContextContext.Provider>
+    );
+};
 
-    return { isActive, start, stop };
+export const useAdvancedAccordionContext = () => {
+    const context = useContext(AdvancedAccordionContextContext);
+    if (!context) {
+        throw new Error('useAdvancedAccordionContext must be used within a AdvancedAccordionContextProvider');
+    }
+    return context;
 };
