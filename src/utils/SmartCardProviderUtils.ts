@@ -82,6 +82,13 @@ export const DynamicTableContainerProvider: React.FC<{ children: ReactNode }> = 
 
     return (
         <DynamicTableContainerContext.Provider value={ state, dispatch }>
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
             {children}
         </DynamicTableContainerContext.Provider>
     );
