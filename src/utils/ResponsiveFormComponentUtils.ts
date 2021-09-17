@@ -70,6 +70,30 @@ const validationSchema = yup.object().shape({
   confirmPassword: yup.string()
     .oneOf([yup.ref("password")], "Passwords must match")
     .required("Please confirm your password"),
+
+// Refactor: Implement virtualization for large lists
+const VirtualizedList = ({ items, itemHeight, containerHeight }: VirtualizedListProps) => {
+  const [scrollTop, setScrollTop] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  const visibleItems = useMemo(() => {
+    const startIndex = Math.floor(scrollTop / itemHeight);
+    const endIndex = Math.min(startIndex + Math.ceil(containerHeight / itemHeight), items.length);
+    return items.slice(startIndex, endIndex);
+  }, [scrollTop, itemHeight, containerHeight, items]);
+  
+  return (
+    <div ref={containerRef} style={{ height: containerHeight, overflow: "auto" }}>
+      <div style={{ height: items.length * itemHeight }}>
+        {visibleItems.map((item, index) => (
+          <div key={item.id} style={{ position: "absolute", top: (startIndex + index) * itemHeight }}>
+            {item.content}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
   age: yup.number()
     .min(18, "Must be at least 18 years old")
     .max(100, "Age cannot exceed 100")
