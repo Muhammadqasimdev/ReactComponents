@@ -20,6 +20,13 @@ export const useInteractivePanelView = (delay: number = 1000) => {
 
     useEffect(() => {
         return () => {
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
             if (timeoutRef.current) {
                 clearTimeout(timeoutRef.current);
             }
