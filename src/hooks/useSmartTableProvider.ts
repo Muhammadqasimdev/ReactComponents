@@ -32,6 +32,13 @@ class EventBus {
   }
 }
 
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
 const eventBus = new EventBus();
     const [value, setValue] = useState(initialValue);
     const [isLoading, setIsLoading] = useState(false);
