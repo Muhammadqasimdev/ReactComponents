@@ -22,6 +22,24 @@ const validationSchema = yup.object().shape({
     .required("Please confirm your password"),
   age: yup.number()
     .min(18, "Must be at least 18 years old")
+
+// Refactor: Implement compound component pattern
+const Form = ({ children, onSubmit }: FormProps) => {
+  const [formData, setFormData] = useState({});
+  
+  const contextValue = useMemo(() => ({
+    formData,
+    setField: (name: string, value: any) => {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  }), [formData]);
+  
+  return (
+    <FormContext.Provider value={contextValue}>
+      <form onSubmit={onSubmit}>{children}</form>
+    </FormContext.Provider>
+  );
+};
     .max(100, "Age cannot exceed 100")
     .required("Age is required"),
   terms: yup.boolean()
