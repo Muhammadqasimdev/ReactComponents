@@ -1,0 +1,56 @@
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+
+interface InteractivePanelViewState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
+}
+
+interface InteractivePanelViewAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
+}
+
+const initialState: InteractivePanelViewState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const InteractivePanelViewContext = createContext<{
+    state: InteractivePanelViewState;
+    dispatch: React.Dispatch<InteractivePanelViewAction>;
+} | undefined>(undefined);
+
+const InteractivePanelViewReducer = (state: InteractivePanelViewState, action: InteractivePanelViewAction): InteractivePanelViewState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
+    }
+};
+
+export const InteractivePanelViewProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(InteractivePanelViewReducer, initialState);
+
+    return (
+        <InteractivePanelViewContext.Provider value={ state, dispatch }>
+            {children}
+        </InteractivePanelViewContext.Provider>
+    );
+};
+
+export const useInteractivePanelView = () => {
+    const context = useContext(InteractivePanelViewContext);
+    if (!context) {
+        throw new Error('useInteractivePanelView must be used within a InteractivePanelViewProvider');
+    }
+    return context;
+};
