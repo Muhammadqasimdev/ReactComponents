@@ -30,6 +30,13 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
   gap: ${props => props.theme.spacing.md};
   padding: ${props => props.theme.spacing.lg};
   background: ${props => props.variant === "primary" ? props.theme.colors.primary : props.theme.colors.secondary};
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   border-radius: ${props => props.theme.borderRadius.md};
   box-shadow: ${props => props.theme.shadows.medium};
   transition: all 0.3s ease;
