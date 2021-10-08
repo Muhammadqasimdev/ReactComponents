@@ -25,6 +25,11 @@ const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
 });
     const [value, setValue] = useState(initialValue);
     const [isLoading, setIsLoading] = useState(false);
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     const [error, setError] = useState<Error | null>(null);
 
     const updateValue = useCallback(async (newValue: any) => {
