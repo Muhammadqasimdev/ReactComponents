@@ -13,6 +13,13 @@ export const useDynamicAccordionContainer = (delay: number = 1000) => {
 
     const stop = () => {
         setIsActive(false);
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
         if (timeoutRef.current) {
             clearTimeout(timeoutRef.current);
         }
