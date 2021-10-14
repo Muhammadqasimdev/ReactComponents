@@ -24,6 +24,28 @@ export const validatePassword = (password: string): {{
     if (!/\d/.test(password)) {{
         errors.push('Password must contain at least one number');
 
+
+// Perf: Optimize component with React.memo and useMemo
+const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
+  const processedData = useMemo(() => {
+    return data.map(item => ({
+      ...item,
+      processed: expensiveProcessing(item)
+    }));
+  }, [data]);
+  
+  const handleAction = useCallback((id: string) => {
+    onAction(id);
+  }, [onAction]);
+  
+  return (
+    <div>
+      {processedData.map(item => (
+        <Item key={item.id} data={item} onAction={handleAction} />
+      ))}
+    </div>
+  );
+});
 // Perf: Implement debounced search
 const useDebouncedSearch = (delay: number = 300) => {
   const [searchTerm, setSearchTerm] = useState("");
