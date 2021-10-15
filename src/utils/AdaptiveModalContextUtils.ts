@@ -89,6 +89,13 @@ const RequireAuth = ({ children }: { children: React.ReactNode }) => {
     return <LoadingSpinner />;
   }
   
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   if (!user) {
     return <Navigate to="/login" replace />;
   }
