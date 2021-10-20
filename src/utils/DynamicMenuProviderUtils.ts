@@ -73,6 +73,18 @@ const dataReducer = (state: State, action: Action): State => {
  * @apiSuccess {String} id Unique identifier for the created entry
  * @apiSuccess {String} name The name of the entry
  * @apiSuccess {String} description The description of the entry
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
  * @apiSuccess {Date} createdAt Creation timestamp
  * @apiSuccess {Date} updatedAt Last update timestamp
  * 
