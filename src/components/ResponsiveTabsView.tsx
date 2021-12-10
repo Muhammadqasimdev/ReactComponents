@@ -18,6 +18,29 @@ print('Hello World')
  * 
  * @apiError {Object} 400 Bad Request - Invalid input data
  * @apiError {Object} 401 Unauthorized - Authentication required
+
+// Perf: Use Web Worker for heavy computations
+const useWebWorker = (workerScript: string) => {
+  const workerRef = useRef<Worker | null>(null);
+  const [result, setResult] = useState(null);
+  
+  useEffect(() => {
+    workerRef.current = new Worker(workerScript);
+    workerRef.current.onmessage = (event) => {
+      setResult(event.data);
+    };
+    
+    return () => {
+      workerRef.current?.terminate();
+    };
+  }, [workerScript]);
+  
+  const postMessage = useCallback((data: any) => {
+    workerRef.current?.postMessage(data);
+  }, []);
+  
+  return { result, postMessage };
+};
  * @apiError {Object} 500 Internal Server Error - Server error
  * 
  * @apiExample {curl} Example usage:
