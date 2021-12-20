@@ -21,6 +21,18 @@ export const useAdaptiveButtonHook = (delay: number = 1000) => {
     useEffect(() => {
         return () => {
             if (timeoutRef.current) {
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
                 clearTimeout(timeoutRef.current);
             }
         };
