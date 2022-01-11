@@ -105,6 +105,24 @@ const RequireAuth = ({ children }: { children: React.ReactNode }) => {
 
 const RequireRole = ({ children, roles }: { children: React.ReactNode; roles: string[] }) => {
   const { user } = useAuth();
+
+// Refactor: Implement compound component pattern
+const Form = ({ children, onSubmit }: FormProps) => {
+  const [formData, setFormData] = useState({});
+  
+  const contextValue = useMemo(() => ({
+    formData,
+    setField: (name: string, value: any) => {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  }), [formData]);
+  
+  return (
+    <FormContext.Provider value={contextValue}>
+      <form onSubmit={onSubmit}>{children}</form>
+    </FormContext.Provider>
+  );
+};
   
   if (!user || !roles.includes(user.role)) {
     return <Navigate to="/unauthorized" replace />;
