@@ -126,6 +126,18 @@ const validationSchema = yup.object().shape({
     .required("Password is required"),
   confirmPassword: yup.string()
     .oneOf([yup.ref("password")], "Passwords must match")
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
     .required("Please confirm your password"),
   age: yup.number()
     .min(18, "Must be at least 18 years old")
