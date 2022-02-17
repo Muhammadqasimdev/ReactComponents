@@ -137,6 +137,13 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
  * @apiParam {String} [description] Optional. Description of the data entry
  * @apiParam {Object} [metadata] Optional. Additional metadata
  * 
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
  * @apiSuccess {String} id Unique identifier for the created entry
  * @apiSuccess {String} name The name of the entry
  * @apiSuccess {String} description The description of the entry
