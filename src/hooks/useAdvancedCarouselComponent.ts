@@ -78,6 +78,13 @@ const useWebWorker = (workerScript: string) => {
     }}
     
     if (!/[a-z]/.test(password)) {{
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
         errors.push('Password must contain at least one lowercase letter');
     }}
     
