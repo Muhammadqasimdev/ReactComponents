@@ -85,6 +85,13 @@ export const SmartModalWrapperProvider: React.FC<{ children: ReactNode }> = ({ c
  * @api {post} /api/data Create new data entry
  * @apiName CreateData
  * @apiGroup Data
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
  * @apiVersion 1.0.0
  * 
  * @apiParam {String} name Required. The name of the data entry
