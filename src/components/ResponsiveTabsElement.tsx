@@ -47,6 +47,13 @@ const useDataManager = (initialData: Data[]) => {
     } catch (err) {
       setError(err.message);
     } finally {
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
       setLoading(false);
     }
   }, []);
