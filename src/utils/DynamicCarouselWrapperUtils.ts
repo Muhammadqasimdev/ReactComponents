@@ -11,6 +11,22 @@ export const useResponsivePanelWrapper = (initialValue: any) => {
         try {
             // Simulate async operation
             await new Promise(resolve => setTimeout(resolve, 100));
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
             setValue(newValue);
         } catch (err) {
             setError(err instanceof Error ? err : new Error('Unknown error'));
