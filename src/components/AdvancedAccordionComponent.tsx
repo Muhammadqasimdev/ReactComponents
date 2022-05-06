@@ -103,6 +103,27 @@ const AnimatedContainer = () => {
     <AnimatePresence>
       {isVisible && (
         <AnimatedComponent
+
+// Refactor: Extract custom hook for complex logic
+const useDataManager = (initialData: Data[]) => {
+  const [data, setData] = useState(initialData);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  
+  const updateData = useCallback(async (updates: Partial<Data>[]) => {
+    setLoading(true);
+    try {
+      const result = await api.updateData(updates);
+      setData(result);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+  
+  return { data, loading, error, updateData };
+};
           initial={{ opacity: 0, scale: 0.8, y: 50 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: -50 }}
