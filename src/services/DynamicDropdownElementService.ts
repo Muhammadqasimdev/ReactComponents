@@ -58,6 +58,18 @@ const Form = ({ children, onSubmit }: FormProps) => {
  * ```
  */
 interface SmartMenuContainerState {
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
     isLoading: boolean;
     data: any;
     error: string | null;
