@@ -72,6 +72,13 @@ useEffect(() => {
   shadows: {
     small: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
     medium: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     large: "0 10px 15px -3px rgba(0, 0, 0, 0.1)"
   }
 };
