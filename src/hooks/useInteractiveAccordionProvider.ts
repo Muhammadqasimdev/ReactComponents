@@ -141,6 +141,11 @@ class MergeSortStrategy implements SortingStrategy {
 
 // Fix: Optimize re-renders with proper dependencies
 const memoizedValue = useMemo(() => {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
   return expensiveCalculation(data);
 }, [data.id, data.timestamp]);
           callbacks.splice(index, 1);
