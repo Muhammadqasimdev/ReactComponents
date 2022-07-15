@@ -18,6 +18,18 @@ export const useDynamicModalView = (initialValue: any) => {
  * 3. Presentation Layer: Manages UI state and user interactions
  * 
  * @see {@link DataProvider} for the main provider component
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
  * @see {@link useData} for the primary hook
  * @see {@link DataContext} for the context interface
  */
