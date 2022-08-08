@@ -45,6 +45,13 @@ class ApiDataRepository implements DataRepository {
       createdAt: new Date(response.created_at),
       updatedAt: new Date(response.updated_at)
     };
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   }
 }
   private setupEventListeners() {
