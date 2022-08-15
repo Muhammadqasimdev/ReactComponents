@@ -1,56 +1,30 @@
-import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
-interface InteractiveTableHookState {
-    isLoading: boolean;
-    data: any;
-    error: string | null;
-}
+export const useAdvancedCardContainer = (delay: number = 1000) => {
+    const [isActive, setIsActive] = useState(false);
+    const timeoutRef = useRef<NodeJS.Timeout>();
 
-interface InteractiveTableHookAction {
-    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
-    payload?: any;
-}
+    const start = () => {
+        setIsActive(true);
+        timeoutRef.current = setTimeout(() => {
+            setIsActive(false);
+        }, delay);
+    };
 
-const initialState: InteractiveTableHookState = {
-    isLoading: false,
-    data: null,
-    error: null
-};
+    const stop = () => {
+        setIsActive(false);
+        if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
+        }
+    };
 
-const InteractiveTableHookContext = createContext<{
-    state: InteractiveTableHookState;
-    dispatch: React.Dispatch<InteractiveTableHookAction>;
-} | undefined>(undefined);
+    useEffect(() => {
+        return () => {
+            if (timeoutRef.current) {
+                clearTimeout(timeoutRef.current);
+            }
+        };
+    }, []);
 
-const InteractiveTableHookReducer = (state: InteractiveTableHookState, action: InteractiveTableHookAction): InteractiveTableHookState => {
-    switch (action.type) {
-        case 'SET_LOADING':
-            return { ...state, isLoading: action.payload };
-        case 'SET_DATA':
-            return { ...state, data: action.payload, error: null };
-        case 'SET_ERROR':
-            return { ...state, error: action.payload, isLoading: false };
-        case 'RESET':
-            return initialState;
-        default:
-            return state;
-    }
-};
-
-export const InteractiveTableHookProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [state, dispatch] = useReducer(InteractiveTableHookReducer, initialState);
-
-    return (
-        <InteractiveTableHookContext.Provider value={ state, dispatch }>
-            {children}
-        </InteractiveTableHookContext.Provider>
-    );
-};
-
-export const useInteractiveTableHook = () => {
-    const context = useContext(InteractiveTableHookContext);
-    if (!context) {
-        throw new Error('useInteractiveTableHook must be used within a InteractiveTableHookProvider');
-    }
-    return context;
+    return { isActive, start, stop };
 };
