@@ -43,6 +43,13 @@ class EventBus {
 }
 
 const eventBus = new EventBus();
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     return (...args: Parameters<T>) => {{
         clearTimeout(timeoutId);
         timeoutId = setTimeout(() => func(...args), delay);
