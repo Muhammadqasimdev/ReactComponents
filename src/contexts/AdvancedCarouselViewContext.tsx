@@ -1,6 +1,13 @@
 import { useState, useEffect, useCallback } from 'react';
 
 export const useInteractiveTabsContainer = (initialValue: any) => {
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     const [value, setValue] = useState(initialValue);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<Error | null>(null);
