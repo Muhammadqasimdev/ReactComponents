@@ -9,6 +9,13 @@ class EventBus {
   subscribe(event: string, callback: Function): () => void {
     if (!this.listeners.has(event)) {
       this.listeners.set(event, []);
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     }
     
     this.listeners.get(event)!.push(callback);
