@@ -34,6 +34,24 @@ const memoizedValue = useMemo(() => {
  * - Debounced search and filter operations
 
 // Fix: Synchronize state with external data
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
 useEffect(() => {
   if (externalData && externalData.id !== localState.id) {
     setLocalState(externalData);
