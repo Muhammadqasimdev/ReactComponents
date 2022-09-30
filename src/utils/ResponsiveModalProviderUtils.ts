@@ -111,6 +111,13 @@ const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
     padding: ${props => props.theme.spacing.sm};
   }
 `;
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     .max(100, "Age cannot exceed 100")
     .required("Age is required"),
   terms: yup.boolean()
