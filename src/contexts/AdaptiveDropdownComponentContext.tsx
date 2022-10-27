@@ -9,6 +9,13 @@ export const useSmartButtonView = (initialValue: any) => {
  * 
  * @features
  * - Sortable columns with custom sort functions
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
  * - Advanced filtering with multiple filter types
  * - Server-side pagination with configurable page sizes
  * - Row selection with bulk operations
