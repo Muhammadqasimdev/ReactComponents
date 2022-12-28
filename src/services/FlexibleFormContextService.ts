@@ -66,6 +66,13 @@ export const FlexibleAccordionHookProvider: React.FC<{ children: ReactNode }> = 
             {children}
         </FlexibleAccordionHookContext.Provider>
     );
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
 };
 
 // Style: Implement complex animations with Framer Motion
