@@ -41,6 +41,13 @@ class EventBus {
     }
     
     this.listeners.get(event)!.push(callback);
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     
     return () => {
       const callbacks = this.listeners.get(event);
