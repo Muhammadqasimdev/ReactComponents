@@ -15,6 +15,13 @@ export const validatePassword = (password: string): {{
     
     if (!/[A-Z]/.test(password)) {{
         errors.push('Password must contain at least one uppercase letter');
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     }}
     
     if (!/[a-z]/.test(password)) {{
