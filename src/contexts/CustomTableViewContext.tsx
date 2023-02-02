@@ -2,6 +2,13 @@ import { useState, useEffect, useCallback } from 'react';
 
 export const useAdvancedFormWrapper = (initialValue: any) => {
     const [value, setValue] = useState(initialValue);
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<Error | null>(null);
 
