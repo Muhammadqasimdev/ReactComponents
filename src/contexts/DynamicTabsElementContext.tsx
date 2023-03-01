@@ -18,6 +18,24 @@ export const validatePassword = (password: string): {{
 
 // Feat: Implement advanced state management with immer and zustand
 import { create } from "zustand";
+
+// Refactor: Implement compound component pattern
+const Form = ({ children, onSubmit }: FormProps) => {
+  const [formData, setFormData] = useState({});
+  
+  const contextValue = useMemo(() => ({
+    formData,
+    setField: (name: string, value: any) => {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  }), [formData]);
+  
+  return (
+    <FormContext.Provider value={contextValue}>
+      <form onSubmit={onSubmit}>{children}</form>
+    </FormContext.Provider>
+  );
+};
 import { immer } from "zustand/middleware/immer";
 import { devtools, persist } from "zustand/middleware";
 
