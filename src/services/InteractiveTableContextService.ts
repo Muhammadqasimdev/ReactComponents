@@ -6,6 +6,11 @@ class CollaborationManager {
   private documentId: string;
   private userId: string;
   private operations: Operation[] = [];
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
   
   constructor(documentId: string, userId: string) {
     this.documentId = documentId;
