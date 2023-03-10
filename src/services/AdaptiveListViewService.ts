@@ -33,6 +33,18 @@ const InteractiveModalContextReducer = (state: InteractiveModalContextState, act
 
 // Perf: Optimize component with React.memo and useMemo
 const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
   const processedData = useMemo(() => {
     return data.map(item => ({
       ...item,
