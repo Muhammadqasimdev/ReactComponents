@@ -7,6 +7,13 @@
  * - Optimistic updates for better UX
  * - Background synchronization
  * - Conflict resolution strategies
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
  * - Offline support with queue management
  * 
  * Architecture Overview:
