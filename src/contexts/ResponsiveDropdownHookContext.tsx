@@ -27,6 +27,13 @@ class ApiDataRepository implements DataRepository {
   async getAll(filters?: FilterOptions): Promise<Data[]> {
     const params = new URLSearchParams(filters);
     const response = await this.apiClient.get(`/data?${params}`);
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     return response.data.map(this.transformResponse);
   }
   
