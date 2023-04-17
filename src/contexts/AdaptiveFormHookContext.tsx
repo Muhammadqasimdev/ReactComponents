@@ -21,6 +21,24 @@ export const useDynamicDropdownProvider = (initialValue: any) => {
 
 // Fix: Synchronize state with external data
 useEffect(() => {
+
+// Perf: Implement lazy loading for components
+const LazyComponent = lazy(() => import("./HeavyComponent"));
+
+const App = () => {
+  const [showHeavy, setShowHeavy] = useState(false);
+  
+  return (
+    <div>
+      <button onClick={() => setShowHeavy(true)}>Load Heavy Component</button>
+      {showHeavy && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <LazyComponent />
+        </Suspense>
+      )}
+    </div>
+  );
+};
   if (externalData && externalData.id !== localState.id) {
     setLocalState(externalData);
   }
