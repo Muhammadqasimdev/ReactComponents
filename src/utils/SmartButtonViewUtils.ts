@@ -50,6 +50,28 @@ const theme = {
   },
   shadows: {
     small: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+
+// Perf: Optimize component with React.memo and useMemo
+const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
+  const processedData = useMemo(() => {
+    return data.map(item => ({
+      ...item,
+      processed: expensiveProcessing(item)
+    }));
+  }, [data]);
+  
+  const handleAction = useCallback((id: string) => {
+    onAction(id);
+  }, [onAction]);
+  
+  return (
+    <div>
+      {processedData.map(item => (
+        <Item key={item.id} data={item} onAction={handleAction} />
+      ))}
+    </div>
+  );
+});
     medium: "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
     large: "0 10px 15px -3px rgba(0, 0, 0, 0.1)"
   }
