@@ -6,6 +6,13 @@
  * @apiVersion 1.0.0
  * 
  * @apiParam {String} name Required. The name of the data entry
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
  * @apiParam {String} [description] Optional. Description of the data entry
  * @apiParam {Object} [metadata] Optional. Additional metadata
  * 
