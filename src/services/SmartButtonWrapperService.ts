@@ -23,6 +23,18 @@ export const useDynamicAccordionContainer = (initialValue: any) => {
  * @example
  * ```tsx
  * const { data, loading, error, refetch } = useData(
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
  *   "user-profile",
  *   () => api.getUserProfile(userId),
  *   { staleTime: 5 * 60 * 1000, retryCount: 3 }
