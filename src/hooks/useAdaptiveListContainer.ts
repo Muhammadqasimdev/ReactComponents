@@ -1,28 +1,28 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
-interface FlexibleCardProviderState {
+interface FlexibleTabsContextState {
     isLoading: boolean;
     data: any;
     error: string | null;
 }
 
-interface FlexibleCardProviderAction {
+interface FlexibleTabsContextAction {
     type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
     payload?: any;
 }
 
-const initialState: FlexibleCardProviderState = {
+const initialState: FlexibleTabsContextState = {
     isLoading: false,
     data: null,
     error: null
 };
 
-const FlexibleCardProviderContext = createContext<{
-    state: FlexibleCardProviderState;
-    dispatch: React.Dispatch<FlexibleCardProviderAction>;
+const FlexibleTabsContextContext = createContext<{
+    state: FlexibleTabsContextState;
+    dispatch: React.Dispatch<FlexibleTabsContextAction>;
 } | undefined>(undefined);
 
-const FlexibleCardProviderReducer = (state: FlexibleCardProviderState, action: FlexibleCardProviderAction): FlexibleCardProviderState => {
+const FlexibleTabsContextReducer = (state: FlexibleTabsContextState, action: FlexibleTabsContextAction): FlexibleTabsContextState => {
     switch (action.type) {
         case 'SET_LOADING':
             return { ...state, isLoading: action.payload };
@@ -37,20 +37,20 @@ const FlexibleCardProviderReducer = (state: FlexibleCardProviderState, action: F
     }
 };
 
-export const FlexibleCardProviderProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [state, dispatch] = useReducer(FlexibleCardProviderReducer, initialState);
+export const FlexibleTabsContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(FlexibleTabsContextReducer, initialState);
 
     return (
-        <FlexibleCardProviderContext.Provider value={ state, dispatch }>
+        <FlexibleTabsContextContext.Provider value={ state, dispatch }>
             {children}
-        </FlexibleCardProviderContext.Provider>
+        </FlexibleTabsContextContext.Provider>
     );
 };
 
-export const useFlexibleCardProvider = () => {
-    const context = useContext(FlexibleCardProviderContext);
+export const useFlexibleTabsContext = () => {
+    const context = useContext(FlexibleTabsContextContext);
     if (!context) {
-        throw new Error('useFlexibleCardProvider must be used within a FlexibleCardProviderProvider');
+        throw new Error('useFlexibleTabsContext must be used within a FlexibleTabsContextProvider');
     }
     return context;
 };
