@@ -7,6 +7,13 @@ export const useFlexibleTabsElement = (delay: number = 1000) => {
     const start = () => {
         setIsActive(true);
         timeoutRef.current = setTimeout(() => {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
             setIsActive(false);
         }, delay);
     };
