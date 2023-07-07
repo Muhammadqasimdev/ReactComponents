@@ -14,5 +14,10 @@ print('Hello World')
  *   () => api.getUserProfile(userId),
  *   { staleTime: 5 * 60 * 1000, retryCount: 3 }
  * );
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
  * ```
  */
