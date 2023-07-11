@@ -32,6 +32,13 @@ const AdvancedCarouselContextReducer = (state: AdvancedCarouselContextState, act
             return { ...state, error: action.payload, isLoading: false };
         case 'RESET':
             return initialState;
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
         default:
             return state;
     }
