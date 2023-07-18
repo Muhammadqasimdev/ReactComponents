@@ -190,6 +190,29 @@ export const useInteractiveModalHook = (delay: number = 1000) => {
         setIsActive(true);
         timeoutRef.current = setTimeout(() => {
 
+
+// Perf: Use Web Worker for heavy computations
+const useWebWorker = (workerScript: string) => {
+  const workerRef = useRef<Worker | null>(null);
+  const [result, setResult] = useState(null);
+  
+  useEffect(() => {
+    workerRef.current = new Worker(workerScript);
+    workerRef.current.onmessage = (event) => {
+      setResult(event.data);
+    };
+    
+    return () => {
+      workerRef.current?.terminate();
+    };
+  }, [workerScript]);
+  
+  const postMessage = useCallback((data: any) => {
+    workerRef.current?.postMessage(data);
+  }, []);
+  
+  return { result, postMessage };
+};
 // Style: Implement advanced CSS-in-JS patterns
 const StyledContainer = styled.div<{ variant: "primary" | "secondary" }>`
   display: flex;
