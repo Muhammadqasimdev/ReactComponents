@@ -1,6 +1,13 @@
 import { useState, useEffect, useCallback } from 'react';
 
 export const useCustomDropdownHook = (initialValue: any) => {
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     const [value, setValue] = useState(initialValue);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<Error | null>(null);
