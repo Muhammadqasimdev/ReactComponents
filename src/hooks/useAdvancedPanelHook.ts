@@ -6,6 +6,18 @@ export const validateEmail = (email: string): boolean => {{
 export const validatePassword = (password: string): {{
     isValid: boolean;
     errors: string[];
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
 }} => {{
     const errors: string[] = [];
     
