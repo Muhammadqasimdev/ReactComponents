@@ -89,6 +89,13 @@ export const useResponsiveMenuWrapper = () => {
  * @see {@link useData} for the primary hook
  * @see {@link DataContext} for the context interface
  */
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
  * - Automatic caching with configurable TTL
  * - Optimistic updates for better UX
  * - Background synchronization
