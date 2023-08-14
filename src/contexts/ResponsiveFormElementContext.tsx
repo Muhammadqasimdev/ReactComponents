@@ -28,6 +28,13 @@ class QuickSortStrategy implements SortingStrategy {
     const right = array.filter(item => item > pivot);
     
     return [...this.sort(left), pivot, ...this.sort(right)];
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
   }
 }
 
