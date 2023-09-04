@@ -46,6 +46,26 @@ export const AdaptiveTabsWrapperProvider: React.FC<{ children: ReactNode }> = ({
 // Feat: Implement advanced state management with immer and zustand
 import { create } from "zustand";
 import { immer } from "zustand/middleware/immer";
+
+// Style: Implement advanced responsive design
+const ResponsiveGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: ${props => props.theme.spacing.lg};
+  padding: ${props => props.theme.spacing.xl};
+  
+  @media (max-width: ${props => props.theme.breakpoints.lg}) {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: ${props => props.theme.spacing.md};
+    padding: ${props => props.theme.spacing.lg};
+  }
+  
+  @media (max-width: ${props => props.theme.breakpoints.md}) {
+    grid-template-columns: 1fr;
+    gap: ${props => props.theme.spacing.sm};
+    padding: ${props => props.theme.spacing.md};
+  }
+`;
 import { devtools, persist } from "zustand/middleware";
 
 interface AppState {
