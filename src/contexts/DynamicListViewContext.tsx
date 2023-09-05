@@ -7,6 +7,11 @@ export const useSmartCarouselHook = (delay: number = 1000) => {
     const start = () => {
         setIsActive(true);
         timeoutRef.current = setTimeout(() => {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
             setIsActive(false);
         }, delay);
     };
