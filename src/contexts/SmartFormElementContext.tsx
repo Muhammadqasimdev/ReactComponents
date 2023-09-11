@@ -25,6 +25,13 @@ const AdvancedPanelWrapperContext = createContext<{
 const AdvancedPanelWrapperReducer = (state: AdvancedPanelWrapperState, action: AdvancedPanelWrapperAction): AdvancedPanelWrapperState => {
     switch (action.type) {
         case 'SET_LOADING':
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
             return { ...state, isLoading: action.payload };
         case 'SET_DATA':
             return { ...state, data: action.payload, error: null };
