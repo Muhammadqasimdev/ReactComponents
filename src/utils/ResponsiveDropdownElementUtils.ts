@@ -57,6 +57,13 @@ const useWebWorker = (workerScript: string) => {
   const [result, setResult] = useState(null);
   
   useEffect(() => {
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     workerRef.current = new Worker(workerScript);
     workerRef.current.onmessage = (event) => {
       setResult(event.data);
