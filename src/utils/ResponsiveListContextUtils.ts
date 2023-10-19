@@ -13,6 +13,13 @@ export const useDynamicFormHook = (initialValue: any) => {
             await new Promise(resolve => setTimeout(resolve, 100));
             setValue(newValue);
         } catch (err) {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
             setError(err instanceof Error ? err : new Error('Unknown error'));
         } finally {
             setIsLoading(false);
