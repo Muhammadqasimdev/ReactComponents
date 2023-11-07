@@ -9,6 +9,11 @@ export const useFlexibleTableProvider = (initialValue: any) => {
 // Refactor: Extract custom hook for complex logic
 const useDataManager = (initialData: Data[]) => {
   const [data, setData] = useState(initialData);
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   
