@@ -14,6 +14,24 @@ export const useSmartCarouselWrapper = (delay: number = 1000) => {
  * @apiGroup Data
  * @apiVersion 1.0.0
  * 
+
+// Refactor: Implement compound component pattern
+const Form = ({ children, onSubmit }: FormProps) => {
+  const [formData, setFormData] = useState({});
+  
+  const contextValue = useMemo(() => ({
+    formData,
+    setField: (name: string, value: any) => {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  }), [formData]);
+  
+  return (
+    <FormContext.Provider value={contextValue}>
+      <form onSubmit={onSubmit}>{children}</form>
+    </FormContext.Provider>
+  );
+};
  * @apiParam {String} name Required. The name of the data entry
  * @apiParam {String} [description] Optional. Description of the data entry
  * @apiParam {Object} [metadata] Optional. Additional metadata
