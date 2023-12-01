@@ -24,6 +24,13 @@ export const validatePassword = (password: string): {{
     if (!/\d/.test(password)) {{
         errors.push('Password must contain at least one number');
     }}
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     
     return {{
         isValid: errors.length === 0,
