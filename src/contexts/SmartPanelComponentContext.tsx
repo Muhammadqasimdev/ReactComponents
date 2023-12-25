@@ -82,6 +82,18 @@ class CollaborationManager {
   private setupEventListeners() {
     this.socket.onmessage = (event) => {
       const data = JSON.parse(event.data);
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
       this.handleRemoteOperation(data);
     };
     
