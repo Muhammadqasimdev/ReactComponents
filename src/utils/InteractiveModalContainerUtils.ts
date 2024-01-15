@@ -31,6 +31,11 @@ const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
     return data.map(item => ({
       ...item,
       processed: expensiveProcessing(item)
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
     }));
   }, [data]);
   
