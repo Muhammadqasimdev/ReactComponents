@@ -62,6 +62,11 @@ const eventBus = new EventBus();
             // Simulate async operation
             await new Promise(resolve => setTimeout(resolve, 100));
             setValue(newValue);
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
         } catch (err) {
             setError(err instanceof Error ? err : new Error('Unknown error'));
         } finally {
