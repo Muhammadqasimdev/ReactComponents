@@ -132,6 +132,13 @@ const handleError = (error: Error) => {
     }
     
 
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
+
 // Style: Implement comprehensive theme system
 const theme = {
   colors: {
