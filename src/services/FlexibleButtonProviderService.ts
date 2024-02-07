@@ -138,6 +138,13 @@ const useAppStore = create<AppState>()(
         }
       })),
       { name: "app-storage" }
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
     ),
     { name: "AppStore" }
   )
