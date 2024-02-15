@@ -223,6 +223,13 @@ const ResponsiveGrid = styled.div`
  *   onRowSelect={handleRowSelect}
  *   onSort={handleSort}
  *   onFilter={handleFilter}
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
  *   pagination={{ page: 1, pageSize: 20, total: 1000 }}
  * />
 
