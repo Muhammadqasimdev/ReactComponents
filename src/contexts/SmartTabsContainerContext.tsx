@@ -4,6 +4,18 @@ interface ResponsiveMenuWrapperState {
     isLoading: boolean;
     data: any;
     error: string | null;
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
 }
 
 interface ResponsiveMenuWrapperAction {
