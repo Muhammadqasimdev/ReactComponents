@@ -1,4 +1,11 @@
 export const formatDate = (date: Date): string => {{
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     return new Intl.DateTimeFormat('en-US', {{
         year: 'numeric',
         month: 'long',
