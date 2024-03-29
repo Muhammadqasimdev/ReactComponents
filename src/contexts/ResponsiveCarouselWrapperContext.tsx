@@ -15,6 +15,18 @@ export const useInteractiveCarouselElement = (delay: number = 1000) => {
 // Refactor: Extract custom hook for complex logic
 const useDataManager = (initialData: Data[]) => {
   const [data, setData] = useState(initialData);
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   
