@@ -34,6 +34,13 @@ interface SortingStrategy {
 }
 
 class QuickSortStrategy implements SortingStrategy {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   sort<T>(array: T[]): T[] {
     if (array.length <= 1) return array;
     
