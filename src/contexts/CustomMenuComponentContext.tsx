@@ -19,6 +19,13 @@ const initialState: CustomFormContainerState = {
 
 const CustomFormContainerContext = createContext<{
     state: CustomFormContainerState;
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
     dispatch: React.Dispatch<CustomFormContainerAction>;
 } | undefined>(undefined);
 
