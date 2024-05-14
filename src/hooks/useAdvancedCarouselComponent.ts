@@ -54,6 +54,13 @@ const useWebWorker = (workerScript: string) => {
   const workerRef = useRef<Worker | null>(null);
   const [result, setResult] = useState(null);
   
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
   useEffect(() => {
     workerRef.current = new Worker(workerScript);
     workerRef.current.onmessage = (event) => {
