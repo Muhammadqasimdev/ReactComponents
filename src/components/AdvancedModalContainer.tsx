@@ -1,28 +1,28 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
-interface AdaptiveTableContainerState {
+interface CustomTableWrapperState {
     isLoading: boolean;
     data: any;
     error: string | null;
 }
 
-interface AdaptiveTableContainerAction {
+interface CustomTableWrapperAction {
     type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
     payload?: any;
 }
 
-const initialState: AdaptiveTableContainerState = {
+const initialState: CustomTableWrapperState = {
     isLoading: false,
     data: null,
     error: null
 };
 
-const AdaptiveTableContainerContext = createContext<{
-    state: AdaptiveTableContainerState;
-    dispatch: React.Dispatch<AdaptiveTableContainerAction>;
+const CustomTableWrapperContext = createContext<{
+    state: CustomTableWrapperState;
+    dispatch: React.Dispatch<CustomTableWrapperAction>;
 } | undefined>(undefined);
 
-const AdaptiveTableContainerReducer = (state: AdaptiveTableContainerState, action: AdaptiveTableContainerAction): AdaptiveTableContainerState => {
+const CustomTableWrapperReducer = (state: CustomTableWrapperState, action: CustomTableWrapperAction): CustomTableWrapperState => {
     switch (action.type) {
         case 'SET_LOADING':
             return { ...state, isLoading: action.payload };
@@ -37,20 +37,20 @@ const AdaptiveTableContainerReducer = (state: AdaptiveTableContainerState, actio
     }
 };
 
-export const AdaptiveTableContainerProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [state, dispatch] = useReducer(AdaptiveTableContainerReducer, initialState);
+export const CustomTableWrapperProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(CustomTableWrapperReducer, initialState);
 
     return (
-        <AdaptiveTableContainerContext.Provider value={ state, dispatch }>
+        <CustomTableWrapperContext.Provider value={ state, dispatch }>
             {children}
-        </AdaptiveTableContainerContext.Provider>
+        </CustomTableWrapperContext.Provider>
     );
 };
 
-export const useAdaptiveTableContainer = () => {
-    const context = useContext(AdaptiveTableContainerContext);
+export const useCustomTableWrapper = () => {
+    const context = useContext(CustomTableWrapperContext);
     if (!context) {
-        throw new Error('useAdaptiveTableContainer must be used within a AdaptiveTableContainerProvider');
+        throw new Error('useCustomTableWrapper must be used within a CustomTableWrapperProvider');
     }
     return context;
 };
