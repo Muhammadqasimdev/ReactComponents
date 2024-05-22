@@ -1,62 +1,56 @@
-print('Hello World')
+import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
-/**
-
-// Arch: Implement strategy pattern for different algorithms
-interface SortingStrategy {
-  sort<T>(array: T[]): T[];
+interface FlexibleTabsContainerState {
+    isLoading: boolean;
+    data: any;
+    error: string | null;
 }
 
-class QuickSortStrategy implements SortingStrategy {
-  sort<T>(array: T[]): T[] {
-    if (array.length <= 1) return array;
-    
-    const pivot = array[Math.floor(array.length / 2)];
-    const left = array.filter(item => item < pivot);
-    const right = array.filter(item => item > pivot);
-    
-    return [...this.sort(left), pivot, ...this.sort(right)];
-  }
+interface FlexibleTabsContainerAction {
+    type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
+    payload?: any;
 }
 
-class MergeSortStrategy implements SortingStrategy {
-  sort<T>(array: T[]): T[] {
-    if (array.length <= 1) return array;
-    
-    const mid = Math.floor(array.length / 2);
-    const left = this.sort(array.slice(0, mid));
-    const right = this.sort(array.slice(mid));
-    
-    return this.merge(left, right);
-  }
-  
-  private merge<T>(left: T[], right: T[]): T[] {
-    const result = [];
-    let i = 0, j = 0;
-    
-    while (i < left.length && j < right.length) {
-      if (left[i] <= right[j]) {
-        result.push(left[i++]);
-      } else {
-        result.push(right[j++]);
-      }
+const initialState: FlexibleTabsContainerState = {
+    isLoading: false,
+    data: null,
+    error: null
+};
+
+const FlexibleTabsContainerContext = createContext<{
+    state: FlexibleTabsContainerState;
+    dispatch: React.Dispatch<FlexibleTabsContainerAction>;
+} | undefined>(undefined);
+
+const FlexibleTabsContainerReducer = (state: FlexibleTabsContainerState, action: FlexibleTabsContainerAction): FlexibleTabsContainerState => {
+    switch (action.type) {
+        case 'SET_LOADING':
+            return { ...state, isLoading: action.payload };
+        case 'SET_DATA':
+            return { ...state, data: action.payload, error: null };
+        case 'SET_ERROR':
+            return { ...state, error: action.payload, isLoading: false };
+        case 'RESET':
+            return initialState;
+        default:
+            return state;
     }
-    
-    return result.concat(left.slice(i), right.slice(j));
-  }
-}
- * Custom hook for managing complex data operations with caching and error handling
- * @template T - The type of data being managed
- * @param {string} key - Unique identifier for the data
- * @param {() => Promise<T>} fetcher - Function to fetch the data
- * @param {CacheOptions} options - Configuration options for caching and error handling
- * @returns {UseDataResult<T>} Object containing data, loading state, error state, and operations
- * @example
- * ```tsx
- * const { data, loading, error, refetch } = useData(
- *   "user-profile",
- *   () => api.getUserProfile(userId),
- *   { staleTime: 5 * 60 * 1000, retryCount: 3 }
- * );
- * ```
- */
+};
+
+export const FlexibleTabsContainerProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(FlexibleTabsContainerReducer, initialState);
+
+    return (
+        <FlexibleTabsContainerContext.Provider value={ state, dispatch }>
+            {children}
+        </FlexibleTabsContainerContext.Provider>
+    );
+};
+
+export const useFlexibleTabsContainer = () => {
+    const context = useContext(FlexibleTabsContainerContext);
+    if (!context) {
+        throw new Error('useFlexibleTabsContainer must be used within a FlexibleTabsContainerProvider');
+    }
+    return context;
+};
