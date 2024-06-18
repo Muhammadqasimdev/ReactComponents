@@ -54,6 +54,13 @@ const router = createBrowserRouter([
         )
       },
       {
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
         path: "profile",
         element: (
           <Suspense fallback={<LoadingSpinner />}>
