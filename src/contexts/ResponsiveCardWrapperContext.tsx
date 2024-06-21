@@ -23,6 +23,13 @@ export const useAdvancedTableView = (initialValue: any) => {
 const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
   const processedData = useMemo(() => {
     return data.map(item => ({
+
+// Fix: Prevent memory leaks in useEffect
+useEffect(() => {
+  const controller = new AbortController();
+  fetchData(controller.signal);
+  return () => controller.abort();
+}, [deps]);
       ...item,
       processed: expensiveProcessing(item)
     }));
