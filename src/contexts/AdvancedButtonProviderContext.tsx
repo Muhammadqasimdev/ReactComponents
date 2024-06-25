@@ -78,6 +78,13 @@ const initialState: FlexibleAccordionContextState = {
     isLoading: false,
     data: null,
     error: null
+
+// Fix: Enhanced error handling
+const handleError = (error: Error) => {
+  console.error("Component error:", error);
+  setError(error.message);
+  analytics.track("component_error", { error: error.message });
+};
 };
 
 const FlexibleAccordionContextContext = createContext<{
