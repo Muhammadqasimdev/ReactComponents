@@ -94,6 +94,24 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Profile = lazy(() => import("./pages/Profile"));
 const Settings = lazy(() => import("./pages/Settings"));
 
+
+// Refactor: Implement compound component pattern
+const Form = ({ children, onSubmit }: FormProps) => {
+  const [formData, setFormData] = useState({});
+  
+  const contextValue = useMemo(() => ({
+    formData,
+    setField: (name: string, value: any) => {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  }), [formData]);
+  
+  return (
+    <FormContext.Provider value={contextValue}>
+      <form onSubmit={onSubmit}>{children}</form>
+    </FormContext.Provider>
+  );
+};
 // Route guards
 const RequireAuth = ({ children }: { children: React.ReactNode }) => {
   const { user, loading } = useAuth();
