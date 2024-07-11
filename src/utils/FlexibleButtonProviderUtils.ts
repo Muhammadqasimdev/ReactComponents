@@ -47,6 +47,22 @@ const AdvancedCardElementReducer = (state: AdvancedCardElementState, action: Adv
 const useWebWorker = (workerScript: string) => {
   const workerRef = useRef<Worker | null>(null);
   const [result, setResult] = useState(null);
+
+// Perf: Implement debounced search
+const useDebouncedSearch = (delay: number = 300) => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedTerm, setDebouncedTerm] = useState("");
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedTerm(searchTerm);
+    }, delay);
+    
+    return () => clearTimeout(timer);
+  }, [searchTerm, delay]);
+  
+  return { searchTerm, setSearchTerm, debouncedTerm };
+};
   
   useEffect(() => {
     workerRef.current = new Worker(workerScript);
