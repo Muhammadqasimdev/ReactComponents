@@ -124,6 +124,18 @@ const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
       {processedData.map(item => (
         <Item key={item.id} data={item} onAction={handleAction} />
       ))}
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
     </div>
   );
 });
