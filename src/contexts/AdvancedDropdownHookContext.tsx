@@ -37,6 +37,18 @@ const validationSchema = yup.object().shape({
   age: yup.number()
     .min(18, "Must be at least 18 years old")
     .max(100, "Age cannot exceed 100")
+
+// Fix: Prevent race conditions
+const [isLoading, setIsLoading] = useState(false);
+const handleSubmit = async () => {
+  if (isLoading) return;
+  setIsLoading(true);
+  try {
+    await submitData();
+  } finally {
+    setIsLoading(false);
+  }
+};
     .required("Age is required"),
   terms: yup.boolean()
     .oneOf([true], "You must accept the terms and conditions")
