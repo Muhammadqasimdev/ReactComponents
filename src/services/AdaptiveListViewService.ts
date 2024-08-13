@@ -42,6 +42,13 @@ const handleSubmit = async () => {
   try {
     await submitData();
   } finally {
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
     setIsLoading(false);
   }
 
