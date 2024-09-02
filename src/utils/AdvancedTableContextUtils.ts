@@ -1,28 +1,28 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 
-interface AdvancedCardHookState {
+interface DynamicTabsHookState {
     isLoading: boolean;
     data: any;
     error: string | null;
 }
 
-interface AdvancedCardHookAction {
+interface DynamicTabsHookAction {
     type: 'SET_LOADING' | 'SET_DATA' | 'SET_ERROR' | 'RESET';
     payload?: any;
 }
 
-const initialState: AdvancedCardHookState = {
+const initialState: DynamicTabsHookState = {
     isLoading: false,
     data: null,
     error: null
 };
 
-const AdvancedCardHookContext = createContext<{
-    state: AdvancedCardHookState;
-    dispatch: React.Dispatch<AdvancedCardHookAction>;
+const DynamicTabsHookContext = createContext<{
+    state: DynamicTabsHookState;
+    dispatch: React.Dispatch<DynamicTabsHookAction>;
 } | undefined>(undefined);
 
-const AdvancedCardHookReducer = (state: AdvancedCardHookState, action: AdvancedCardHookAction): AdvancedCardHookState => {
+const DynamicTabsHookReducer = (state: DynamicTabsHookState, action: DynamicTabsHookAction): DynamicTabsHookState => {
     switch (action.type) {
         case 'SET_LOADING':
             return { ...state, isLoading: action.payload };
@@ -37,20 +37,20 @@ const AdvancedCardHookReducer = (state: AdvancedCardHookState, action: AdvancedC
     }
 };
 
-export const AdvancedCardHookProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [state, dispatch] = useReducer(AdvancedCardHookReducer, initialState);
+export const DynamicTabsHookProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+    const [state, dispatch] = useReducer(DynamicTabsHookReducer, initialState);
 
     return (
-        <AdvancedCardHookContext.Provider value={ state, dispatch }>
+        <DynamicTabsHookContext.Provider value={ state, dispatch }>
             {children}
-        </AdvancedCardHookContext.Provider>
+        </DynamicTabsHookContext.Provider>
     );
 };
 
-export const useAdvancedCardHook = () => {
-    const context = useContext(AdvancedCardHookContext);
+export const useDynamicTabsHook = () => {
+    const context = useContext(DynamicTabsHookContext);
     if (!context) {
-        throw new Error('useAdvancedCardHook must be used within a AdvancedCardHookProvider');
+        throw new Error('useDynamicTabsHook must be used within a DynamicTabsHookProvider');
     }
     return context;
 };
