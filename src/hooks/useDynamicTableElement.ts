@@ -26,6 +26,11 @@ export const validatePassword = (password: string): {{
     }}
     
     return {{
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
         isValid: errors.length === 0,
         errors
     }};
