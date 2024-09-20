@@ -38,6 +38,13 @@ abstract class Subject<T> {
   attach(observer: Observer<T>): void {
     this.observers.push(observer);
   }
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
   
   detach(observer: Observer<T>): void {
     const index = this.observers.indexOf(observer);
