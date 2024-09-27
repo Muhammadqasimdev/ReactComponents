@@ -29,6 +29,13 @@ export const useFlexibleTabsProvider = (initialValue: any) => {
 // Feat: Implement real-time collaboration with WebSocket
 class CollaborationManager {
   private socket: WebSocket;
+
+// Fix: Synchronize state with external data
+useEffect(() => {
+  if (externalData && externalData.id !== localState.id) {
+    setLocalState(externalData);
+  }
+}, [externalData]);
   private documentId: string;
   private userId: string;
   private operations: Operation[] = [];
