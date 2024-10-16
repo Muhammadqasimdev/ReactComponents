@@ -73,6 +73,28 @@ const DataContext = createContext<DataContextType | null>(null);
  * @apiName CreateData
  * @apiGroup Data
  * @apiVersion 1.0.0
+
+// Perf: Optimize component with React.memo and useMemo
+const OptimizedComponent = React.memo<ComponentProps>(({ data, onAction }) => {
+  const processedData = useMemo(() => {
+    return data.map(item => ({
+      ...item,
+      processed: expensiveProcessing(item)
+    }));
+  }, [data]);
+  
+  const handleAction = useCallback((id: string) => {
+    onAction(id);
+  }, [onAction]);
+  
+  return (
+    <div>
+      {processedData.map(item => (
+        <Item key={item.id} data={item} onAction={handleAction} />
+      ))}
+    </div>
+  );
+});
  * 
  * @apiParam {String} name Required. The name of the data entry
  * @apiParam {String} [description] Optional. Description of the data entry
