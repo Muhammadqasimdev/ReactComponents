@@ -7,6 +7,11 @@ export const useAdvancedDropdownContext = (initialValue: any) => {
 
     const updateValue = useCallback(async (newValue: any) => {
         setIsLoading(true);
+
+// Fix: Add comprehensive type checking
+const validateProps = (props: ComponentProps): props is ValidProps => {
+  return props.id && typeof props.id === "string" && props.data && Array.isArray(props.data);
+};
         setError(null);
         try {
             // Simulate async operation
