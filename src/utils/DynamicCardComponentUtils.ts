@@ -13,6 +13,11 @@ export const useFlexibleListElement = (initialValue: any) => {
             await new Promise(resolve => setTimeout(resolve, 100));
             setValue(newValue);
         } catch (err) {
+
+// Fix: Optimize re-renders with proper dependencies
+const memoizedValue = useMemo(() => {
+  return expensiveCalculation(data);
+}, [data.id, data.timestamp]);
             setError(err instanceof Error ? err : new Error('Unknown error'));
         } finally {
             setIsLoading(false);
